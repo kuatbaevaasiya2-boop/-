@@ -2,7 +2,7 @@
  "name": "jana-jyl-target",
  "lang": "kk",
  "look": "altyn",
- "voice": {"engine": "piper", "speaker": 0, "speed": 1.08},
+ "voice": {"engine": "piper", "speaker": 3, "speed": 1.08},
  "theme": {"bg1": "#0E1F48", "bg2": "#071027", "accent": "#F2B73A"},
  "chips": ["ЖАҢА ЖЫЛ", "ТАУАРЛАР", "ТАРГЕТ", "ЛИД"],
  "watermark": "@asiya.tg",
