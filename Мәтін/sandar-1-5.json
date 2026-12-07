@@ -1,0 +1,20 @@
+{
+ "name": "sandar-1-5",
+ "style": "mult",
+ "character": "mysyk",
+ "audio": ".matin/sandar-1-5/voice.wav",
+ "audio_orig": ".matin/sandar-1-5/voice.wav",
+ "voice_fx": "rubberband=pitch=1.07:formant=shifted",
+ "scenes": [
+  {"card": "nhello", "label": "сандар · 1–5", "pose": "wave",
+   "text": "Сәлем, балалар! Мен *Мысық Мырзамын.* Бүгін бірге *санауды* үйренеміз!"},
+  {"card": "n1-sun", "label": "01 · бір", "pose": "point", "text": "Міне, *бір* күн. Бір!"},
+  {"card": "n2-ball", "label": "02 · екі", "pose": "point", "text": "Мұнда *екі* доп. Бір, екі!"},
+  {"card": "n3-apple", "label": "03 · үш", "pose": "talk", "text": "Ал мына жерде *үш* алма. Бір, екі, үш!"},
+  {"card": "n4-star", "label": "04 · төрт", "pose": "wow", "text": "*Төрт* жұлдыз! Бір, екі, үш, төрт!"},
+  {"card": "n5-heart", "label": "05 · бес", "pose": "thumb", "text": "*Бес* жүрек! Бір, екі, үш, төрт, бес!"},
+  {"card": "nreview", "label": "қайталау", "pose": "talk", "text": "Енді бірге қайталайық: бір, екі, үш, төрт, бес!"},
+  {"card": "nbravo", "label": "жарайсың", "pose": "wave", "text": "*Жарайсың!* Келесі сабақта кездескенше!"}
+ ],
+ "voice": {"engine": "piper", "speaker": 2, "speed": 0.9}
+}

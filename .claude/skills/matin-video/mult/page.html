@@ -108,6 +108,16 @@ const IC={
  hand:`<svg width="34" height="40" viewBox="0 0 34 40" stroke="#1d1d2b" stroke-width="2.6" stroke-linejoin="round"><path d="M12 22 V6 a3 3 0 0 1 6 0 V18 l9 2 a4 4 0 0 1 3 5 l-2 9 a5 5 0 0 1 -5 4 H15 a5 5 0 0 1 -4 -2 l-7 -9 a3 3 0 0 1 4 -4Z" fill="#fff"/></svg>`
 };
 
+
+const OSVG={
+ apple:'<path d="M50 30c-10-8-34-6-34 22 0 22 18 38 34 30 16 8 34-8 34-30 0-28-24-30-34-22z" fill="#E5322D"/><path d="M50 30c0-8 2-14 8-20" fill="none" stroke-width="6"/><ellipse cx="66" cy="16" rx="11" ry="6" fill="#2FA866" transform="rotate(-25 66 16)"/>',
+ star:'<polygon points="50,6 62,38 96,38 68,58 79,92 50,72 21,92 32,58 4,38 38,38" fill="#F7C948"/>',
+ heart:'<path d="M50 88C20 66 6 50 6 32 6 18 17 8 30 8c9 0 16 5 20 12 4-7 11-12 20-12 13 0 24 10 24 24 0 18-14 34-44 56z" fill="#EC407A"/>',
+ ball:'<circle cx="50" cy="50" r="42" fill="#26A69A"/><path d="M8 50h84M50 8v84" fill="none" stroke="#fff" stroke-width="7"/><circle cx="50" cy="50" r="42" fill="none"/>',
+ sun:[0,45,90,135,180,225,270,315].map(a=>`<rect x="45" y="0" width="10" height="20" rx="5" fill="#F39C12" transform="rotate(${a} 50 50)"/>`).join('')+'<circle cx="50" cy="50" r="27" fill="#F7C948"/>'
+};
+const OBJ=(k,w)=>`<svg width="${w}" height="${w}" viewBox="-4 -4 108 108" stroke="#1d1d2b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${OSVG[k]}</svg>`;
+
 // ---------- card builders: return [html, [[selector, timeKey|number, rot, kind]]]
 function card(kind, si){
  const k={};
@@ -195,11 +205,56 @@ function card(kind, si){
   <div class="el" id="k_btn" style="left:60px;top:290px;width:240px;height:46px;border-radius:12px;background:#E5322D;border:3.5px solid #1d1d2b;box-shadow:4px 4px 0 #1d1d2b;color:#fff;font:900 19px/39px MS;text-align:center">Подробнее ›</div>
   <div class="el" id="k_hand" style="left:236px;top:312px">${IC.hand}</div>`,
   [['#k_win',0.05,-2],['#k_btn','подробнее',0,'btn'],['#k_hand','батырмасын',0,'tap']]];
+ default: {
+  const NW=['','бір','екі','үш','төрт','бес','алты','жеті','сегіз','тоғыз','он'];
+  const COL={sun:'#F39C12',ball:'#26A69A',apple:'#E5322D',star:'#E8A400',heart:'#EC407A'};
+  if(kind==='nhello'){
+   const cs=['#E5322D','#F39C12','#2FA866','#3E8EDE','#6A4BD6'];
+   return [[1,2,3,4,5].map((n,i)=>`<div class="el" id="nh${n}" style="left:${22+i*64}px;top:${i%2?246:214}px;width:56px;height:66px;border-radius:14px;background:${cs[i]};border:3.5px solid #1d1d2b;box-shadow:4px 4px 0 #1d1d2b;color:#fff;font:900 42px/60px MS;text-align:center">${n}</div>`).join('')
+    +`<div class="el pill" id="nh_t" style="left:110px;top:318px;background:#F7C948;font-size:15px">санаймыз!</div>`,
+    [['#nh1','=балалар',-8],['#nh2','=мен',5],['#nh3','=мысық',-4],['#nh4','=мырзамын',6],['#nh5','=бүгін',-6],['#nh_t','=санауды',4]]];
+  }
+  if(kind==='nreview'){
+   const cs=['#E5322D','#F39C12','#2FA866','#3E8EDE','#6A4BD6'], ob=['sun','ball','apple','star','heart'];
+   return [[1,2,3,4,5].map((n,i)=>`<div class="el" id="nr${n}" style="left:${18+i*66}px;top:206px;width:60px;height:118px;border-radius:14px;background:#fff;border:3.5px solid #1d1d2b;box-shadow:4px 4px 0 #1d1d2b;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 0">
+     <div style="font:900 40px/1 MS;color:${cs[i]}">${n}</div><div style="font:800 11px MS">${NW[n]}</div>${OBJ(ob[i],30)}</div>`).join(''),
+    [1,2,3,4,5].map(n=>['#nr'+n,'='+NW[n]+'#'+(n===1?1:1),n%2?-4:4])];
+  }
+  if(kind==='nbravo'){
+   return [`<div class="el" id="nb_s" style="left:110px;top:188px">${OBJ('star',140)}</div>
+    <div class="el pill" id="nb_t" style="left:86px;top:322px;background:#E5322D;color:#fff;font-size:20px">Жарайсың!</div>
+    <div class="el" id="nb_h1" style="left:34px;top:220px">${OBJ('heart',44)}</div>
+    <div class="el" id="nb_h2" style="left:282px;top:214px">${OBJ('heart',40)}</div>
+    <div class="el" id="nb_b" style="left:262px;top:290px">${OBJ('ball',36)}</div>
+    <div class="el" id="nb_a" style="left:40px;top:292px">${OBJ('apple',38)}</div>`,
+    [['#nb_s','=жарайсың',-6,'q'],['#nb_t','=жарайсың',3,'btn'],['#nb_h1','=келесі',-10],['#nb_h2','=сабақта',10],['#nb_a','=кездескенше',-8],['#nb_b','=кездескенше',8]]];
+  }
+  const m=/^n(\d+)-(\w+)$/.exec(kind); if(!m) return ['',[]];
+  const n=+m[1], ob=m[2], col=COL[ob]||'#E5322D', per=n<=3?n:(n===4?2:3), sz=n===1?96:n<=3?58:50;
+  let h=`<div class="el" id="nn_big" style="left:18px;top:200px;width:104px;height:138px;border-radius:16px;background:${col};border:3.5px solid #1d1d2b;box-shadow:5px 5px 0 #1d1d2b;color:#fff;text-align:center">
+    <div style="font:900 96px/108px MS">${n}</div><div style="font:800 17px MS;margin-top:-6px">${NW[n]}</div></div>
+   <div class="el win" id="nn_win" style="left:136px;top:200px;width:206px;height:138px"></div>`;
+  const els=[['#nn_big','='+NW[n]+'#1',-5],['#nn_win','='+NW[n]+'#1',0,'fade']];
+  const rows=Math.ceil(n/per);
+  for(let i=0;i<n;i++){
+   const r=Math.floor(i/per), c=i%per, inRow=Math.min(per,n-r*per);
+   const x=136+103-inRow*(sz+10)/2+c*(sz+10)+5, y=200+69-rows*(sz+16)/2+r*(sz+16);
+   h+=`<div class="el" id="nn${i}" style="left:${x}px;top:${y}px;width:${sz}px;text-align:center">${OBJ(ob,sz)}<div style="font:900 12px MS;margin-top:-2px">${i+1}</div></div>`;
+   // санау сөздері: «Бір» — сан аты екінші рет айтылса, n-ші санау сөзі
+   const w=NW[i+1], occ=(i+1===n)?2:1;
+   els.push(['#nn'+i,'='+w+'#'+occ,(i%2?6:-6)]);
+  }
+  return [h,els];
+ }
  }
 }
 
+
 function wtime(s,key){
  if(typeof key==='number') return s.t0+key;
+ if(key[0]==='='){ const m=key.slice(1).split('#'), want=m[0], n=+(m[1]||1); let c=0;
+  const nw=x=>x.toLowerCase().replace(/[^a-zа-яёәғқңөұүһі0-9]/g,'');
+  for(const w of s.words){ if(nw(w.w)===want && ++c===n) return w.t; } return s.t0+0.2; }
  for(const w of s.words){ if(w.w.toLowerCase().includes(key)) return w.t; }
  return s.t0+0.2;
 }
