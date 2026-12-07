@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Сиқырлы жол</title>
-<meta name="claude:search" content="Сиқырлы жол — 5–6 жастағы балаларға арналған қазақша оқу ойыны. Кішкентай балапан шалғындағы жолмен жүріп, әр аялдамада тапсырма орындайды: әріпті табу, сөздің бас әрпі, санау, қосу және азайту. Ашық түсті, үлкен батырмалы, жұлдыз жинайтын балалар ойыны; соңында сыйлық ашылады.">
+<meta name="claude:search" content="Сиқырлы жол — 5–6 жастағы балаларға арналған қазақша командалық оқу ойыны. Екі команда (5 баладан) кезекпен тапсырма орындайды: әріпті табу, сөздің бас әрпі, санау, қосу және азайту; екі балапан шалғындағы жолмен жүреді. Ашық түсті, үлкен батырмалы, жұлдыз жинайтын балабақша ойыны; соңында сыйлық ашылып, жеңімпаз команда шығады.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -24,7 +24,7 @@ html,body{height:100%}
 body{margin:0;background:linear-gradient(var(--sky),var(--sky2) 55%,var(--grass) 55.1%,var(--grass2));color:var(--ink);font:800 17px/1.35 Nunito,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip;user-select:none}
 .app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-h1{font-size:clamp(28px,8vw,40px);line-height:1.05;margin:0;font-weight:900;color:#fff;text-shadow:0 3px 0 #2b6c9b55}
+h1{font-size:clamp(22px,6vw,40px);white-space:nowrap;line-height:1.05;margin:0;font-weight:900;color:#fff;text-shadow:0 3px 0 #2b6c9b55}
 .stars{background:var(--card);border-radius:99px;padding:6px 14px;font-weight:900;font-size:20px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 0 #0002;white-space:nowrap}
 .stars svg{width:24px;height:24px}
 .screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
@@ -70,24 +70,61 @@ h1{font-size:clamp(28px,8vw,40px);line-height:1.05;margin:0;font-weight:900;colo
 .conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .hop{animation:hop .5s ease-out}
+.teams{display:flex;gap:6px}
+.tm{border-radius:99px;padding:5px 12px;font-weight:900;font-size:18px;display:flex;align-items:center;gap:5px;box-shadow:0 4px 0 #0002;white-space:nowrap;color:#3a2a00}
+.tm svg{width:20px;height:20px}.tm.t0{background:#ffd23f}.tm.t1{background:#bfe6ff;color:#10345a}
+.tm.now{outline:3px solid #fff;outline-offset:2px}
+.setup{background:var(--card);border-radius:28px;padding:16px;box-shadow:0 6px 0 #0002;display:grid;gap:14px}
+.setup h2{margin:0;font-size:24px;line-height:1.1}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:420px){.cols{grid-template-columns:minmax(0,1fr)}}
+.team{border-radius:20px;padding:12px;display:grid;gap:8px}
+.team.t0{background:light-dark(#fff4c4,#4a4220)}.team.t1{background:light-dark(#e1f3ff,#1d3d5e)}
+.team label{font-size:14px;opacity:.8}
+.setup input{width:100%;font:800 16px Nunito,sans-serif;border:2px solid #0002;border-radius:12px;padding:10px 12px;min-height:44px;background:var(--card);color:var(--ink)}
+.setup input.tn{font-size:18px;font-weight:900}
+.setup input:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
+.per{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.per button{min-width:56px;min-height:48px;border-radius:14px;border:2px solid #0002;background:var(--card);color:var(--ink);font:900 20px Nunito,sans-serif;cursor:pointer}
+.per button.on{background:var(--coral);color:#fff;border-color:var(--coral)}
+.note{font-size:14px;opacity:.75;margin:0}
+.turn{border-radius:18px;padding:10px 14px;font-size:clamp(20px,5.6vw,26px);font-weight:900;text-align:center;line-height:1.15}
+.turn.t0{background:#ffd23f;color:#3a2a00}.turn.t1{background:#bfe6ff;color:#10345a}
+.dots{flex-wrap:wrap;justify-content:flex-end;max-width:45%}.dots i{width:12px;height:12px}
+.score{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.score div{border-radius:20px;padding:12px 18px;font-size:20px;font-weight:900;min-width:130px}
+.score .t0{background:#ffd23f;color:#3a2a00}.score .t1{background:#bfe6ff;color:#10345a}
+.score b{display:block;font-size:40px;line-height:1}
 @keyframes hop{40%{transform:translateY(-16px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="top"><h1>Сиқырлы жол</h1><div class="stars" aria-label="Жұлдыздар"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#ffd23f" stroke="#e0a800" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="sc">0</span></div></div>
+  <div class="top"><h1>Сиқырлы жол</h1><div class="teams" id="teams" aria-label="Командалардың жұлдыздары"></div></div>
 
-  <section class="screen on" id="sMap">
+  <section class="screen" id="sSetup">
+    <div class="setup">
+      <h2>Командаларды жаса</h2>
+      <div class="cols" id="teamForm"></div>
+      <div><div style="font-weight:900;margin-bottom:6px">Әр аялдамада неше тапсырма?</div>
+      <div class="per" id="per"></div>
+      <p class="note" id="perNote"></p></div>
+      <button class="big" id="start">Бастау ▶</button>
+    </div>
+  </section>
+
+  <section class="screen" id="sMap">
     <div class="hint" id="hint">Балапанға көмектес! Жолдағы аялдамаларды бірінен соң бірін өт.</div>
     <div class="map"><svg id="mapSvg" viewBox="0 0 360 520" preserveAspectRatio="xMidYMid meet" aria-label="Ойын картасы"></svg></div>
     <button class="big" id="go">Ойнау ▶</button>
-    <button class="link" id="reset">Басынан бастау</button>
+    <button class="link" id="reset">Жаңа ойын (командаларды өзгерту)</button>
   </section>
 
   <section class="screen" id="sTask">
     <div class="task">
       <div class="thead"><button class="back" id="back" aria-label="Картаға қайту">‹</button><div class="tname" id="tname"></div><div class="dots" id="dots"></div></div>
+      <div class="turn" id="turn"></div>
       <div class="q" id="q"></div>
       <div class="pic" id="pic"></div>
       <div class="msg" id="msg" aria-live="polite"></div>
@@ -97,8 +134,9 @@ h1{font-size:clamp(28px,8vw,40px);line-height:1.05;margin:0;font-weight:900;colo
 
   <section class="screen prize" id="sPrize">
     <svg viewBox="0 0 200 190" id="gift"></svg>
-    <h2>Жарайсың!</h2>
-    <p>Сен барлық аялдамадан өттің.<br>Жиған жұлдыздарың: <span id="fin">0</span></p>
+    <h2 id="winT">Жарайсыңдар!</h2>
+    <div class="score" id="score"></div>
+    <p id="winP"></p>
     <button class="big" id="again">Қайта ойнау</button>
   </section>
 </div>
@@ -120,11 +158,19 @@ const STOPS=[
  {n:"Қосу",c:"#3dbb5c",l:"+"},
  {n:"Азайту",c:"#ff9f1c",l:"−"}];
 const PTS=[[70,470],[270,400],[95,312],[270,222],[90,135],[262,52]];
-const PER=3;
+const DEF=[{name:"Күн",kids:["","","","",""]},{name:"Ай",kids:["","","","",""]}];
+const TCOL=[["#ffd23f","#e0a800"],["#8fd0ff","#3c8fd0"]];
 
-let st={stop:0,stars:0};
-try{const s=JSON.parse(localStorage.getItem("siqyr-jol"));if(s&&typeof s.stop==="number")st=s}catch(e){}
-const save=()=>{try{localStorage.setItem("siqyr-jol",JSON.stringify(st))}catch(e){}};
+const KEY="siqyr-jol-team";
+const fresh=(teams,per)=>({stop:0,turn:0,stars:[0,0],teams:teams||JSON.parse(JSON.stringify(DEF)),per:per||10,started:false});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.stop==="number"&&Array.isArray(s.teams))st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tName=t=>st.teams[t].name.trim()||DEF[t].name;
+const kidName=(t,k)=>st.teams[t].kids[k].trim()||`${k+1}-бала`;
+const who=()=>{const t=st.turn%2,k=Math.floor(st.turn/2)%5;return{t,k}};
+function drawTeams(){const w=who();$("teams").innerHTML=[0,1].map(t=>`<div class="tm t${t}${st.started&&w.t===t?" now":""}"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#fff" stroke="#0004" stroke-width="1.5" stroke-linejoin="round"/></svg>${esc(tName(t))}: ${st.stars[t]}</div>`).join("")}
 
 /* ---------- sound ---------- */
 let ac=null;
@@ -139,7 +185,7 @@ const APPLE='<svg class="o" viewBox="0 0 60 60"><ellipse cx="30" cy="55" rx="16"
 const BCOL=["#ff6b5b","#2fa4e7","#ffd23f","#a66cff","#3dbb5c","#ff9f1c"];
 const balloon=c=>`<svg class="o" viewBox="0 0 60 80" style="height:auto;width:clamp(36px,11vw,52px)"><path d="M30 58q-4 10 2 20" stroke="#8888" stroke-width="2" fill="none"/><ellipse cx="30" cy="30" rx="20" ry="25" fill="${c}"/><path d="M27 55h6l-3 5z" fill="${c}"/><ellipse cx="22" cy="20" rx="5" ry="8" fill="#fff7"/></svg>`;
 const STAR='<svg class="o" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.1l1.4-7L2 9.3l7-.8z" fill="#ffd23f" stroke="#e0a800" stroke-width="1.2" stroke-linejoin="round"/></svg>';
-const CHICK=`<g><ellipse cx="0" cy="22" rx="20" ry="5" fill="#0003"/><ellipse cx="0" cy="2" rx="21" ry="20" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/><path d="M-8 4q-10 2-12-6 8-2 12 2z" fill="#ffbf00"/><circle cx="-6" cy="-5" r="3.6" fill="#1d2b45"/><circle cx="7" cy="-5" r="3.6" fill="#1d2b45"/><circle cx="-5" cy="-6.3" r="1.2" fill="#fff"/><circle cx="8" cy="-6.3" r="1.2" fill="#fff"/><path d="M-3 1l4 5 4-5z" fill="#ff8a1c"/><circle cx="-13" cy="3" r="3" fill="#ff9e9e88"/><circle cx="14" cy="3" r="3" fill="#ff9e9e88"/><path d="M-2-18q2-8 6-3q-3 0-4 4" fill="#ffd23f" stroke="#e0a800" stroke-width="1.5"/></g>`;
+const CHICK=(f,e)=>`<g><ellipse cx="0" cy="22" rx="20" ry="5" fill="#0003"/><ellipse cx="0" cy="2" rx="21" ry="20" fill="${f}" stroke="${e}" stroke-width="2"/><path d="M-8 4q-10 2-12-6 8-2 12 2z" fill="${e}"/><circle cx="-6" cy="-5" r="3.6" fill="#1d2b45"/><circle cx="7" cy="-5" r="3.6" fill="#1d2b45"/><circle cx="-5" cy="-6.3" r="1.2" fill="#fff"/><circle cx="8" cy="-6.3" r="1.2" fill="#fff"/><path d="M-3 1l4 5 4-5z" fill="#ff8a1c"/><circle cx="-13" cy="3" r="3" fill="#ff9e9e88"/><circle cx="14" cy="3" r="3" fill="#ff9e9e88"/><path d="M-2-18q2-8 6-3q-3 0-4 4" fill="${f}" stroke="${e}" stroke-width="1.5"/></g>`;
 const GIFT=open=>`<ellipse cx="100" cy="180" rx="70" ry="8" fill="#0002"/>
 <rect x="38" y="90" width="124" height="88" rx="10" fill="#ff6b5b"/><rect x="38" y="90" width="124" height="18" fill="#0001"/><rect x="90" y="90" width="20" height="88" fill="#ffd23f"/>
 <g style="transition:transform .8s cubic-bezier(.3,1.6,.5,1);transform-origin:40px 90px;transform:${open?"rotate(-28deg) translate(-6px,-20px)":"none"}"><rect x="30" y="68" width="140" height="26" rx="8" fill="#ff8577"/><rect x="90" y="68" width="20" height="26" fill="#ffe680"/><path d="M100 68c-20-28-44-14-30 0zM100 68c20-28 44-14 30 0z" fill="#ffd23f" stroke="#e0a800" stroke-width="2"/></g>
@@ -162,10 +208,11 @@ function drawMap(){
  const [gx,gy]=PTS[5];
  s+=`<g transform="translate(${gx-38} ${gy-36}) scale(.38)">${GIFT(false)}</g><text x="${gx}" y="${gy+46}" text-anchor="middle" font-size="15" font-weight="900" fill="var(--ink)" font-family="Nunito,sans-serif" paint-order="stroke" stroke="light-dark(#fff,#1d2b45)" stroke-width="4">Сыйлық</text>`;
  const [cx,cy]=PTS[Math.min(st.stop,5)];
- s+=`<g id="chick" transform="translate(${cx+(st.stop<5?34:-40)} ${cy-30})"><g class="hop">${CHICK}</g></g>`;
+ const dx=st.stop<5?34:-44;
+ s+=`<g transform="translate(${cx+dx} ${cy-34}) scale(.85)"><g class="hop">${CHICK(...TCOL[0])}</g></g><g transform="translate(${cx+dx+(dx>0?30:-30)} ${cy-14}) scale(.85)"><g class="hop">${CHICK(...TCOL[1])}</g></g>`;
  $("mapSvg").innerHTML=s;
- $("sc").textContent=st.stars;
- $("hint").textContent=st.stop===0?"Балапанға көмектес! Жолдағы аялдамаларды бірінен соң бірін өт.":st.stop<5?`Келесі аялдама: «${STOPS[st.stop].n}». Жарқырап тұрған шеңберді бас!`:"Сыйлыққа жеттің! Ашып көр.";
+ drawTeams();
+ $("hint").textContent=st.stop===0?`Екі балапан жолға шықты! «${tName(0)}» мен «${tName(1)}» командалары кезекпен жауап береді.`:st.stop<5?`Келесі аялдама: «${STOPS[st.stop].n}». Жарқырап тұрған шеңберді бас!`:"Сыйлыққа жеттің! Ашып көр.";
  $("go").textContent=st.stop<5?"Ойнау ▶":"Сыйлықты ашу 🎁";
 }
 
@@ -187,11 +234,12 @@ function makeTask(k){
 
 let cur={k:0,i:0,task:null,lock:false,miss:false};
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)}
-function openStop(){if(st.stop>=5){prize();return}cur={k:st.stop,i:0};show("sTask");nextQ()}
+function openStop(){if(st.stop>=5){prize();return}st.started=true;cur={k:st.stop,i:0};show("sTask");nextQ()}
 function nextQ(){
  const t=makeTask(cur.k);cur.task=t;cur.lock=false;cur.miss=false;
  $("tname").textContent=STOPS[cur.k].n;
- $("dots").innerHTML=Array.from({length:PER},(_,i)=>`<i class="${i<cur.i?"done":""}"></i>`).join("");
+ const w=who();$("turn").className="turn t"+w.t;$("turn").textContent=`Кезек: ${tName(w.t)} командасы — ${kidName(w.t,w.k)}`;drawTeams();
+ $("dots").innerHTML=Array.from({length:st.per},(_,i)=>`<i class="${i<cur.i?"done":""}"></i>`).join("");
  $("q").textContent=t.q;$("pic").innerHTML=t.pic;$("msg").textContent="";$("msg").className="msg";
  $("ans").className="answers"+(t.opts.length===4?" four":"");$("ans").innerHTML=t.opts.map(o=>`<button class="ans" data-v="${o}">${o}</button>`).join("");
 }
@@ -200,23 +248,36 @@ $("ans").addEventListener("click",e=>{
  const t=cur.task;
  if(b.dataset.v===String(t.a)){
   cur.lock=true;b.classList.add("good");snd("ok");
-  if(!cur.miss)st.stars++;$("sc").textContent=st.stars;
+  if(!cur.miss)st.stars[who().t]++;drawTeams();
   $("msg").textContent=pick(PRAISE)+(t.after?" "+t.after:"");$("msg").className="msg good";
   if(t.after)$("pic").querySelector(".word").innerHTML=`<b>${t.a}</b>`+t.after.split(" ").pop().slice(1).toLowerCase();
-  cur.i++;save();
-  setTimeout(()=>{if(cur.i<PER)nextQ();else{st.stop=Math.max(st.stop,cur.k+1);save();snd("win");confetti(40);drawMap();show("sMap")}},1300);
+  cur.i++;st.turn++;save();
+  setTimeout(()=>{if(cur.i<st.per)nextQ();else{st.stop=Math.max(st.stop,cur.k+1);save();snd("win");confetti(40);drawMap();show("sMap")}},1300);
  }else{b.classList.add("bad");cur.miss=true;snd("no");$("msg").textContent="Тағы байқап көр!";$("msg").className="msg bad"}
 });
 
 function confetti(n){for(let i=0;i<n;i++){const c=document.createElement("i");c.className="conf";c.style.left=rnd(0,100)+"vw";c.style.background=pick(BCOL);c.style.animationDuration=rnd(18,32)/10+"s";c.style.animationDelay=rnd(0,6)/10+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}}
-function prize(){show("sPrize");$("fin").textContent=st.stars;$("gift").innerHTML=GIFT(false);setTimeout(()=>{$("gift").innerHTML=GIFT(true);snd("win");confetti(80)},500)}
+function prize(){show("sPrize");const [a,b]=st.stars;
+ $("score").innerHTML=[0,1].map(t=>`<div class="t${t}">${esc(tName(t))}<b>${st.stars[t]}</b>жұлдыз</div>`).join("");
+ $("winT").textContent=a===b?"Тең түсті!":`«${tName(a>b?0:1)}» жеңді!`;
+ $("winP").textContent=a===b?"Екі команда да бірдей жұлдыз жинады. Бәрің де жарайсыңдар!":"Екі команда да барлық аялдамадан өтті. Бәрің де жарайсыңдар!";$("gift").innerHTML=GIFT(false);setTimeout(()=>{$("gift").innerHTML=GIFT(true);snd("win");confetti(80)},500)}
 
 $("go").addEventListener("click",openStop);
 $("mapSvg").addEventListener("click",e=>{const g=e.target.closest(".stop.cur");if(g)openStop()});
 $("back").addEventListener("click",()=>{drawMap();show("sMap")});
-$("reset").addEventListener("click",()=>{st={stop:0,stars:0};save();drawMap()});
-$("again").addEventListener("click",()=>{st={stop:0,stars:0};save();drawMap();show("sMap")});
-drawMap();
+const PERS=[2,4,6,10];
+function drawSetup(){
+ $("teamForm").innerHTML=[0,1].map(t=>`<div class="team t${t}"><label for="tn${t}">Команда аты</label><input class="tn" id="tn${t}" data-t="${t}" maxlength="16" value="${esc(st.teams[t].name)}" placeholder="${DEF[t].name}">
+ <label>Балалар (міндетті емес)</label>${st.teams[t].kids.map((k,i)=>`<input id="k${t}${i}" data-t="${t}" data-k="${i}" maxlength="18" value="${esc(k)}" placeholder="${i+1}-бала" aria-label="${DEF[t].name} командасы, ${i+1}-бала">`).join("")}</div>`).join("");
+ drawPer()}
+function drawPer(){$("per").innerHTML=PERS.map(n=>`<button data-n="${n}" class="${n===st.per?"on":""}">${n}</button>`).join("");
+ $("perNote").textContent=st.per===10?"10 — әр бала әр аялдамада бір рет жауап береді (шамамен 20–25 минут).":`Барлығы ${st.per*5} тапсырма. Балалар кезекпен шығады.`}
+$("per").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.per=+b.dataset.n;save();drawPer()});
+$("teamForm").addEventListener("input",e=>{const i=e.target,t=+i.dataset.t;if(i.dataset.k!==undefined)st.teams[t].kids[+i.dataset.k]=i.value;else st.teams[t].name=i.value;save()});
+$("start").addEventListener("click",()=>{const n=fresh(st.teams,st.per);n.started=true;st=n;save();drawMap();show("sMap");snd("ok")});
+$("reset").addEventListener("click",()=>{drawSetup();show("sSetup")});
+$("again").addEventListener("click",()=>{drawSetup();show("sSetup")});
+if(st.started||st.stop>0){drawMap();show("sMap")}else{drawSetup();drawTeams();show("sSetup")}
 }
 </script>
 </body>
