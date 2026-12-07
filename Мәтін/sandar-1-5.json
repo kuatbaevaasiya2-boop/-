@@ -16,5 +16,5 @@
   {"card": "nreview", "label": "қайталау", "pose": "talk", "text": "Енді бірге қайталайық: бір, екі, үш, төрт, бес!"},
   {"card": "nbravo", "label": "жарайсың", "pose": "wave", "text": "*Жарайсың!* Келесі сабақта кездескенше!"}
  ],
- "voice": {"engine": "piper", "speaker": 2, "speed": 0.9}
+ "voice": {"engine": "piper", "speaker": 0, "speed": 0.9}
 }
