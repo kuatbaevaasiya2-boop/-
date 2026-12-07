@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Сиқырлы жол</title>
-<meta name="claude:search" content="Сиқырлы жол — 5–6 жастағы балаларға арналған қазақша командалық оқу ойыны. Екі команда (5 баладан) кезекпен тапсырма орындайды: әріпті табу, сөздің бас әрпі, санау, қосу және азайту; екі балапан шалғындағы жолмен жүреді. Ашық түсті, үлкен батырмалы, жұлдыз жинайтын балабақша ойыны; соңында сыйлық ашылып, жеңімпаз команда шығады.">
+<meta name="claude:search" content="Сиқырлы жол — 5–6 жастағы балаларға арналған қазақша командалық оқу ойыны. Екі команда (5 баладан) кезекпен тапсырма орындайды: әріптен басталатын суретті табу, сөздің бас әрпі, санау, қосу және азайту; екі балапан шалғындағы жолмен жүреді. Ашық түсті, үлкен батырмалы, жұлдыз жинайтын балабақша ойыны; соңында сыйлық ашылып, жеңімпаз команда шығады.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@
 html,body{height:100%}
 body{margin:0;background:linear-gradient(var(--sky),var(--sky2) 55%,var(--grass) 55.1%,var(--grass2));color:var(--ink);font:800 17px/1.35 Nunito,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip;user-select:none}
 .app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin-bottom:8px}
 h1{font-size:clamp(22px,6vw,40px);white-space:nowrap;line-height:1.05;margin:0;font-weight:900;color:#fff;text-shadow:0 3px 0 #2b6c9b55}
 .stars{background:var(--card);border-radius:99px;padding:6px 14px;font-weight:900;font-size:20px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 0 #0002;white-space:nowrap}
 .stars svg{width:24px;height:24px}
@@ -58,6 +58,7 @@ h1{font-size:clamp(22px,6vw,40px);white-space:nowrap;line-height:1.05;margin:0;f
 .answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:auto}.answers.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ans{border:0;border-radius:22px;background:var(--sun);color:#3a2a00;font:900 46px Nunito,system-ui,sans-serif;min-height:92px;box-shadow:0 6px 0 #d9a400;cursor:pointer}
 .ans:active{transform:translateY(4px);box-shadow:0 2px 0 #d9a400}
+.emo3 .ans{font-size:clamp(48px,15vw,64px);background:light-dark(#fff4c4,#4a4220);min-height:110px}
 .ans.good{background:var(--ok);color:#fff;box-shadow:0 6px 0 #258a3f}
 .ans.bad{opacity:.35;animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
@@ -152,7 +153,7 @@ const LET="А Ә Б Г Ғ Д Е Ж З И К Қ Л М Н Ң О Ө П Р С Т У 
 const WORDS=[["Алма","🍎"],["Балық","🐟"],["Ит","🐕"],["Мысық","🐈"],["Күн","☀️"],["Үй","🏠"],["Жұлдыз","⭐"],["Доп","⚽"],["Сиыр","🐄"],["Тауық","🐔"],["Қоян","🐇"],["Түлкі","🦊"],["Нан","🍞"],["Гүл","🌸"],["Ешкі","🐐"],["Шар","🎈"],["Ұшақ","✈️"],["Әтеш","🐓"],["Қар","❄️"],["Ай","🌙"],["Пияз","🧅"],["Орындық","🪑"],["Бал","🍯"],["Арыстан","🦁"],["Жылқы","🐎"],["Көбелек","🦋"]];
 const PRAISE=["Жарайсың!","Керемет!","Тамаша!","Дұрыс!","Мықтысың!","Бәрекелді!"];
 const STOPS=[
- {n:"Әріпті тап",c:"#ff6b5b",l:"А"},
+ {n:"Суретті тап",c:"#ff6b5b",l:"А"},
  {n:"Сөздің басы",c:"#a66cff",l:"Ә"},
  {n:"Санап көр",c:"#2fa4e7",l:"3"},
  {n:"Қосу",c:"#3dbb5c",l:"+"},
@@ -219,8 +220,10 @@ function drawMap(){
 /* ---------- tasks ---------- */
 function nums(n,min,max){const s=new Set([n]);let g=0;while(s.size<3&&g++<50){const v=n+pick([-2,-1,1,2]);if(v>=min&&v<=max)s.add(v)}return shuf([...s])}
 function makeTask(k){
- if(k===0){const t=pick(LET),o=shuf([t,...shuf(LET.filter(x=>x!==t)).slice(0,3)]);
-  return{q:`«${t}» әрпін тап`,pic:`<div class="target">${t}</div>`,opts:o,a:t,small:false}}
+ if(k===0){const [w,e]=pick(WORDS),f=w[0],used=new Set([f]),o=[[w,e]];
+  for(const x of shuf(WORDS)){if(o.length===3)break;if(!used.has(x[0][0])){used.add(x[0][0]);o.push(x)}}
+  const em=Object.fromEntries(o);
+  return{q:`«${f}» әрпінен басталатын суретті тап`,pic:`<div class="target">${f}</div>`,opts:shuf(o.map(x=>x[0])),a:w,lab:v=>em[v],emo:true,after:`${e} ${w}`,noword:true}}
  if(k===1){const [w,e]=pick(WORDS),f=w[0],o=shuf([f,...shuf(LET.filter(x=>x!==f)).slice(0,2)]);
   return{q:"Бұл сөз қай әріптен басталады?",pic:`<div class="emo">${e}</div><div class="word"><b>?</b>${w.slice(1).toLowerCase()}</div>`,opts:o,a:f,after:`${e} ${w}`}}
  if(k===2){const n=rnd(2,9),it=pick([APPLE,STAR]);
@@ -241,7 +244,7 @@ function nextQ(){
  const w=who();$("turn").className="turn t"+w.t;$("turn").textContent=`Кезек: ${tName(w.t)} командасы — ${kidName(w.t,w.k)}`;drawTeams();
  $("dots").innerHTML=Array.from({length:st.per},(_,i)=>`<i class="${i<cur.i?"done":""}"></i>`).join("");
  $("q").textContent=t.q;$("pic").innerHTML=t.pic;$("msg").textContent="";$("msg").className="msg";
- $("ans").className="answers"+(t.opts.length===4?" four":"");$("ans").innerHTML=t.opts.map(o=>`<button class="ans" data-v="${o}">${o}</button>`).join("");
+ $("ans").className="answers"+(t.opts.length===4?" four":"")+(t.emo?" emo3":"");$("ans").innerHTML=t.opts.map(o=>`<button class="ans" data-v="${o}"${t.emo?` aria-label="${o}"`:""}>${t.lab?t.lab(o):o}</button>`).join("");
 }
 $("ans").addEventListener("click",e=>{
  const b=e.target.closest(".ans");if(!b||cur.lock||b.classList.contains("bad"))return;
@@ -250,7 +253,7 @@ $("ans").addEventListener("click",e=>{
   cur.lock=true;b.classList.add("good");snd("ok");
   if(!cur.miss)st.stars[who().t]++;drawTeams();
   $("msg").textContent=pick(PRAISE)+(t.after?" "+t.after:"");$("msg").className="msg good";
-  if(t.after)$("pic").querySelector(".word").innerHTML=`<b>${t.a}</b>`+t.after.split(" ").pop().slice(1).toLowerCase();
+  if(t.after&&!t.noword)$("pic").querySelector(".word").innerHTML=`<b>${t.a}</b>`+t.after.split(" ").pop().slice(1).toLowerCase();
   cur.i++;st.turn++;save();
   setTimeout(()=>{if(cur.i<st.per)nextQ();else{st.stop=Math.max(st.stop,cur.k+1);save();snd("win");confetti(40);drawMap();show("sMap")}},1300);
  }else{b.classList.add("bad");cur.miss=true;snd("no");$("msg").textContent="Тағы байқап көр!";$("msg").className="msg bad"}
