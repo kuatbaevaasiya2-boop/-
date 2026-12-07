@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Әріп ойыны</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
+<style>
+/* VOICE: warm, cheerful classroom game for a child, big and tappable
+   IDEA: painted wooden alphabet blocks on a sunny play mat
+   PICTURE: a big picture card and chunky letter blocks with shadow and light edge
+   COLOUR and TYPE: warm yellow mat, red/blue/orange/pink blocks; Nunito 900
+   LAYOUT: one column, title blocks, then the play area, controls under it */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe9a8,#1b2140);--mat:light-dark(#fff6d8,#262d55);--ink:light-dark(#2a1d10,#fff3d6);
+--soft:light-dark(#7a5a32,#c8c0e8);--ok:#2fa866;--bad:#e2453a;
+--b1:#e94f37;--b2:#2e7fd9;--b3:#f39a1e;--b4:#e05a9b;--b5:#13a3a3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.35),transparent 40%),radial-gradient(circle at 90% 80%,rgba(255,160,60,.18),transparent 45%)}
+.wrap{max-width:720px;margin:0 auto;padding:18px max(4vw,14px) 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{display:flex;gap:6px}
+.blk{--c:var(--b1);display:inline-grid;place-items:center;width:46px;height:46px;border-radius:10px;background:var(--c);color:#fff;font-weight:900;font-size:28px;
+box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -5px 0 rgba(0,0,0,.18),0 4px 0 rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.logo .blk:nth-child(2){--c:var(--b2);transform:rotate(-6deg)}.logo .blk:nth-child(3){--c:var(--b3);transform:rotate(4deg)}.logo .blk:nth-child(4){--c:var(--b4)}
+.stat{display:flex;gap:8px;font-weight:800}
+.pill{background:var(--mat);border-radius:99px;padding:6px 14px;box-shadow:0 2px 0 rgba(0,0,0,.08);white-space:nowrap}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:22px 0 6px;font-weight:900;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 18px}
+.modes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.mode{all:unset;cursor:pointer;background:var(--mat);border-radius:20px;padding:18px;display:grid;gap:8px;box-shadow:0 6px 0 rgba(0,0,0,.12);transition:transform .15s}
+.mode:hover,.mode:focus-visible{transform:translateY(-3px)}.mode:focus-visible{outline:4px solid var(--b2)}
+.mode b{font-size:22px;font-weight:900}.mode>span{color:var(--soft);font-size:15px}
+.mode .row{display:flex;gap:5px}.mode .blk{width:38px;height:38px;font-size:22px}
+.best{font-size:14px;color:var(--soft)}
+.card{background:var(--mat);border-radius:24px;padding:20px;box-shadow:0 8px 0 rgba(0,0,0,.12);text-align:center;margin-top:16px}
+.bar{height:10px;border-radius:9px;background:rgba(0,0,0,.08);overflow:hidden;margin:4px 0 14px}.bar i{display:block;height:100%;background:var(--b2);border-radius:9px;transition:width .3s}
+.q{font-size:18px;color:var(--soft);margin:0 0 6px}
+.pic{font-size:clamp(90px,26vw,140px);line-height:1.1;margin:4px 0;filter:drop-shadow(0 6px 0 rgba(0,0,0,.12))}
+.word{font-size:clamp(30px,8vw,44px);font-weight:900;letter-spacing:.06em;margin:4px 0 12px}
+.word .gap{display:inline-block;min-width:1.1em;border-bottom:5px solid var(--b1);color:var(--b1)}
+.big{font-size:clamp(70px,22vw,120px);font-weight:900;line-height:1}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px}
+.opt{all:unset;cursor:pointer;--c:var(--b2);width:clamp(62px,18vw,78px);height:clamp(62px,18vw,78px);font-size:clamp(34px,9vw,44px);border-radius:16px;
+display:grid;place-items:center;background:var(--c);color:#fff;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.2);
+box-shadow:inset 0 4px 0 rgba(255,255,255,.35),inset 0 -6px 0 rgba(0,0,0,.18),0 6px 0 rgba(0,0,0,.18);transition:transform .12s}
+.opt:active{transform:translateY(4px)}.opt:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.opt.good{--c:var(--ok)!important;animation:pop .4s}.opt.wrong{--c:#9a8f86!important;animation:shake .4s}.opt.used{opacity:.25;pointer-events:none}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:70px;margin:8px 0}
+.slot{width:clamp(44px,12vw,58px);height:clamp(52px,14vw,66px);border-radius:12px;border:3px dashed var(--soft);display:grid;place-items:center;font-size:clamp(28px,7vw,36px);font-weight:900}
+.slot.f{border:3px solid var(--b2);background:light-dark(#fff,#1b2140)}
+.msg{min-height:30px;font-weight:900;font-size:20px;margin-top:12px}.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{all:unset;cursor:pointer;min-height:44px;padding:0 20px;border-radius:14px;display:inline-grid;place-items:center;font-weight:900;background:var(--b2);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 3px var(--soft)}.btn:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+.stars{font-size:56px;letter-spacing:6px;color:var(--b3)}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-top:14px}
+.abc .blk{width:auto;height:54px;font-size:26px;cursor:pointer}
+@keyframes pop{50%{transform:scale(1.15)}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo" aria-label="Әріп"><span class="blk">Ә</span><span class="blk">Р</span><span class="blk">І</span><span class="blk">П</span></div>
+  <div class="stat"><span class="pill" id="scoreP">⭐ 0</span></div>
+</header>
+
+<section id="home">
+  <h1>Қазақ әліпбиімен ойнайық!</h1>
+  <p class="sub">Ойынды таңда. Әр ойында 10 сұрақ бар.</p>
+  <div class="modes" id="modes"></div>
+  <div class="card" style="text-align:left">
+    <b style="font-size:20px">Әліпби — 42 әріп</b>
+    <p class="sub" style="margin:4px 0 0;font-size:15px">Әріпті бас — сол әріптен басталатын сөз шығады.</p>
+    <div class="abc" id="abc"></div>
+    <div class="msg" id="abcMsg" style="text-align:center"></div>
+  </div>
+</section>
+
+<section id="game" hidden>
+  <div class="card">
+    <div class="bar"><i id="prog"></i></div>
+    <div id="stage"></div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+    <div class="btns"><button class="btn g" id="back">← Мәзір</button></div>
+  </div>
+</section>
+
+<section id="end" hidden>
+  <div class="card">
+    <h1 id="endT" style="margin-top:4px">Жарайсың!</h1>
+    <div class="stars" id="endS"></div>
+    <p class="sub" id="endR"></p>
+    <div class="btns"><button class="btn" id="again">Тағы ойнау</button><button class="btn g" id="home2">Мәзір</button></div>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const ABC="А Ә Б В Г Ғ Д Е Ё Ж З И Й К Қ Л М Н Ң О Ө П Р С Т У Ұ Ү Ф Х Һ Ц Ч Ш Щ Ъ Ы І Ь Э Ю Я".split(" ");
+const KZ="А Ә Б Г Ғ Д Е Ж З И К Қ Л М Н Ң О Ө П Р С Т У Ұ Ү Ш Ы І".split(" ");
+const W=[["Алма","🍎"],["Аю","🐻"],["Арыстан","🦁"],["Ағаш","🌳"],["Ай","🌙"],["Әтеш","🐓"],["Балық","🐟"],["Бал","🍯"],["Бұлт","☁️"],
+["Гүл","🌸"],["Ғарыш","🚀"],["Доп","⚽"],["Есік","🚪"],["Ешкі","🐐"],["Жылқы","🐎"],["Жұлдыз","⭐"],["Жүзім","🍇"],["Зебра","🦓"],
+["Ит","🐕"],["Кітап","📖"],["Күн","☀️"],["Көлік","🚗"],["Қоян","🐇"],["Қар","❄️"],["Құс","🐦"],["Қасық","🥄"],["Лимон","🍋"],
+["Мысық","🐈"],["Нан","🍞"],["Орындық","🪑"],["Өрмекші","🕷️"],["Піл","🐘"],["Пияз","🧅"],["Раушан","🌹"],["Сағат","⏰"],["Сиыр","🐄"],
+["Түлкі","🦊"],["Түйе","🐪"],["Тауық","🐔"],["Тышқан","🐭"],["Ұшақ","✈️"],["Ұлу","🐌"],["Үй","🏠"],["Үкі","🦉"],["Үйрек","🦆"],
+["Хат","✉️"],["Шар","🎈"],["Шие","🍒"],["Ірімшік","🧀"]];
+const COL=["var(--b1)","var(--b2)","var(--b3)","var(--b4)","var(--b5)"];
+const MODES=[
+ {id:"first",t:"Бірінші әріп",d:"Суретке қара, сөз қай әріптен басталады?",ex:["🍎","А","?"]},
+ {id:"build",t:"Сөз құрастыр",d:"Әріптерді дұрыс ретпен басып, сөзді жина.",ex:["Қ","О","Я","Н"]},
+ {id:"next",t:"Келесі әріп",d:"Әліпбиде қай әріп келесі тұр?",ex:["Б","В","?"]},
+ {id:"miss",t:"Жоғалған әріп",d:"Сөздің ортасынан бір әріп жоғалды. Тап!",ex:["Н","_","Н"]}];
+const $=id=>document.getElementById(id);
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let store={};try{store=JSON.parse(localStorage.getItem("aripGame")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("aripGame",JSON.stringify(store))}catch(e){}};
+store.total=store.total||0;store.best=store.best||{};
+const setScore=()=>$("scoreP").textContent="⭐ "+store.total;
+
+let ac;function beep(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+ (ok?[523,659,784]:[220,180]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?"triangle":"sawtooth";o.frequency.value=f;
+ g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(ok?.25:.12,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.25);
+ o.connect(g).connect(ac.destination);o.start(t+i*.09);o.stop(t+i*.09+.3)})}catch(e){}}
+
+function show(v){["home","game","end"].forEach(x=>$(x).hidden=x!==v);window.scrollTo(0,0)}
+function renderHome(){
+ $("modes").innerHTML=MODES.map((m,i)=>`<button class="mode" data-m="${m.id}"><div class="row">${m.ex.map((e,j)=>`<span class="blk" style="--c:${COL[(i+j)%5]}">${e}</span>`).join("")}</div>
+ <b>${m.t}</b><span>${m.d}</span><span class="best">${store.best[m.id]!=null?"Ең жақсы нәтиже: "+store.best[m.id]+"/10":"Әлі ойналмаған"}</span></button>`).join("");
+ $("abc").innerHTML=ABC.map((l,i)=>`<span class="blk" role="button" tabindex="0" data-l="${l}" style="--c:${COL[i%5]}">${l}</span>`).join("");
+ setScore();}
+
+let mode,qi,right,cur,locked;
+function start(m){mode=m;qi=0;right=0;used=new Set();show("game");next()}
+let used=new Set();
+function freshWord(f){const pool=W.filter(w=>!used.has(w[0])&&(!f||f(w)));const w=pick(pool.length?pool:W.filter(f||(()=>1)));used.add(w[0]);return w}
+function opts(correct,n,pool){const o=new Set([correct]);while(o.size<n)o.add(pick(pool));return sh([...o])}
+function optBtns(list){return `<div class="opts">${list.map((l,i)=>`<button class="opt" data-a="${esc(l)}" style="--c:${COL[i%5]}">${esc(l)}</button>`).join("")}</div>`}
+
+function next(){
+ locked=false;$("msg").textContent="";$("msg").className="msg";
+ $("prog").style.width=(qi*10)+"%";
+ if(qi>=10)return finish();
+ const st=$("stage");
+ if(mode==="first"){const w=freshWord();cur={ans:w[0][0],word:w[0]};
+  st.innerHTML=`<p class="q">Бұл сөз қай әріптен басталады?</p><div class="pic">${w[1]}</div>
+  <div class="word"><span class="gap">?</span>${esc(w[0].slice(1))}</div>${optBtns(opts(cur.ans,4,KZ))}`}
+ else if(mode==="next"){const i=Math.random()*(ABC.length-3)|0;cur={ans:ABC[i+2]};
+  st.innerHTML=`<p class="q">Әліпбиде келесі қай әріп?</p><div class="opts" style="margin:14px 0 18px">${[ABC[i],ABC[i+1]].map((l,j)=>`<span class="blk" style="--c:${COL[j+1]};width:76px;height:76px;font-size:44px">${l}</span>`).join("")}<span class="blk" style="--c:#9a8f86;width:76px;height:76px;font-size:44px">?</span></div>
+  ${optBtns(opts(cur.ans,4,ABC.slice(Math.max(0,i-4),i+8)))}`}
+ else if(mode==="miss"){const w=freshWord(w=>w[0].length>=3);const k=1+(Math.random()*(w[0].length-1)|0);cur={ans:w[0][k],word:w[0]};
+  st.innerHTML=`<p class="q">Қай әріп жетіспейді?</p><div class="pic">${w[1]}</div>
+  <div class="word">${esc(w[0].slice(0,k))}<span class="gap">?</span>${esc(w[0].slice(k+1))}</div>${optBtns(opts(cur.ans.toUpperCase(),4,KZ).map(x=>x.toLowerCase()))}`}
+ else{const w=freshWord(w=>w[0].length>=3&&w[0].length<=6);const letters=[...w[0].toUpperCase()];cur={word:w[0],letters,pos:0};
+  let mix=sh(letters.map((l,i)=>[l,i]));if(mix.every((x,i)=>x[1]===i))mix.reverse();
+  st.innerHTML=`<p class="q">Әріптерді ретімен басып, сөзді құрастыр</p><div class="pic">${w[1]}</div>
+  <div class="slots">${letters.map(()=>`<span class="slot"></span>`).join("")}</div>
+  <div class="opts">${mix.map((x,i)=>`<button class="opt" data-b="${esc(x[0])}" style="--c:${COL[i%5]}">${esc(x[0])}</button>`).join("")}</div>
+  <div class="btns"><button class="btn g" id="hint">Көмек</button></div>`;
+  $("hint").onclick=()=>{const b=[...st.querySelectorAll(".opt:not(.used)")].find(b=>b.dataset.b===letters[cur.pos]);if(b){b.classList.add("good");setTimeout(()=>b.classList.remove("good"),500)}};cur.miss=0}
+}
+
+function answer(btn){
+ if(locked)return;
+ if(mode==="build"){const L=cur.letters;
+  if(btn.dataset.b===L[cur.pos]){btn.classList.add("used");const s=$("stage").querySelectorAll(".slot")[cur.pos];s.textContent=L[cur.pos];s.classList.add("f");cur.pos++;
+   if(cur.pos===L.length){locked=true;if(!cur.miss)right++;beep(1);say(true,"Дұрыс! "+cur.word);qi++;setTimeout(next,1300)}}
+  else{cur.miss++;beep(0);btn.classList.add("wrong");setTimeout(()=>btn.classList.remove("wrong"),400);$("msg").className="msg no";$("msg").textContent="Басқа әріпті байқап көр"}
+  return}
+ locked=true;const ok=btn.dataset.a===cur.ans||btn.dataset.a===cur.ans.toLowerCase();
+ if(ok){btn.classList.add("good");right++;beep(1);say(true,cur.word?"Дұрыс! "+cur.word:"Дұрыс!")}
+ else{btn.classList.add("wrong");beep(0);$("stage").querySelectorAll(".opt").forEach(b=>{if(b.dataset.a===cur.ans||b.dataset.a===cur.ans.toLowerCase())b.classList.add("good")});
+  say(false,"Дұрыс жауабы: "+cur.ans+(cur.word?" — "+cur.word:""))}
+ const g=$("stage").querySelector(".gap");if(g&&ok)g.textContent=btn.dataset.a;
+ qi++;setTimeout(next,ok?1100:1900)}
+function say(ok,t){$("msg").className="msg "+(ok?"ok":"no");$("msg").textContent=t}
+
+function finish(){
+ $("prog").style.width="100%";store.total+=right;
+ if(store.best[mode]==null||right>store.best[mode])store.best[mode]=right;save();setScore();
+ const s=right>=9?3:right>=6?2:right>=3?1:0;
+ $("endS").textContent="★".repeat(s)+"☆".repeat(3-s);
+ $("endT").textContent=s===3?"Керемет!":s===2?"Жарайсың!":s===1?"Жақсы бастама!":"Тағы байқап көрейік!";
+ $("endR").textContent=`10 сұрақтың ${right}-іне дұрыс жауап бердің.`;show("end")}
+
+$("modes").addEventListener("click",e=>{const b=e.target.closest(".mode");if(b)start(b.dataset.m)});
+$("stage").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b)answer(b)});
+const abcTap=e=>{const b=e.target.closest(".blk");if(!b)return;const l=b.dataset.l;const w=W.find(w=>w[0][0]===l);
+ $("abcMsg").textContent=w?`${l} — ${w[1]} ${w[0]}`:`${l} — бұл әріп көбіне басқа тілден келген сөздерде кездеседі`;beep(1)};
+$("abc").addEventListener("click",abcTap);$("abc").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();abcTap(e)}});
+$("back").onclick=()=>{renderHome();show("home")};$("home2").onclick=()=>{renderHome();show("home")};$("again").onclick=()=>start(mode);
+renderHome();
+}
+</script>
+</body>
+</html>
