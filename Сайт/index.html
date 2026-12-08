@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Таргетологтың жол картасы</title>
 <meta name="theme-color" content="#4f46e5">
-<script>document.documentElement.className="t-"+(new URLSearchParams(location.search).get("t")||"map")</script>
+<script>document.documentElement.className="t-"+(new URLSearchParams(location.search).get("t")||"treasure")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Caveat:wght@700&family=Pacifico&family=Montserrat+Alternates:wght@800&family=Lobster&family=Bad+Script&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -127,9 +127,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
 .t-treasure .mapbox{border:3px solid #c2a477;background:radial-gradient(ellipse at center,transparent 55%,rgba(120,72,20,.28)),radial-gradient(circle at 80% 35%,#b8d8d0 0 55px,transparent 56px),radial-gradient(circle at 15% 72%,#b8d8d0 0 65px,transparent 66px),#f3e2b8}
 .t-treasure .lab{font-family:"Bad Script",cursive;font-size:15px;font-weight:700;background:rgba(255,250,235,.92);box-shadow:0 0 0 1px #d6bc8a}
 .t-treasure .lab small{font-family:Lobster,cursive;font-weight:400;font-size:13px;text-transform:none;letter-spacing:0}
-.t-treasure .pin .c{border-color:#f3e2b8;font-family:Lobster,cursive;font-weight:400;font-size:20px}
-.t-treasure .pin.lock .c{background:#d6bc8a}
-.t-treasure .pin.done .c{background:#15803d}
+.t-treasure .pin .c{width:60px;height:60px;font-size:31px;border:0;background:radial-gradient(circle at 35% 30%,#fffbeb,#fde68a 70%)!important;box-shadow:0 0 0 4px #f3e2b8,0 0 0 7px #d4a017,0 0 18px 6px rgba(251,191,36,.55)}
+.t-treasure .pin.lock .c{background:radial-gradient(circle at 35% 30%,#fdf6e3,#e8d5a8 70%)!important;box-shadow:0 0 0 4px #f3e2b8,0 0 0 7px #b8a07a}
+.t-treasure .pin.done .c{box-shadow:0 0 0 4px #f3e2b8,0 0 0 7px #15803d,0 0 18px 6px rgba(34,197,94,.45)}
+.t-treasure .pin .bd{position:absolute;right:-8px;bottom:-6px;min-width:24px;height:24px;padding:0 4px;border-radius:12px;background:#7c2d12;color:#fef3c7;display:grid;place-items:center;font:400 13px Lobster,cursive;border:2px solid #f3e2b8}
+.t-treasure .pin.lock .bd{background:#fffaf0;font-size:11px}
+.t-treasure .pin.done .bd{background:#15803d;color:#fff;font-weight:800;font-family:sans-serif}
 .t-treasure .sign{background:#7c4a1e;outline-color:#5b3412;border-color:#a16207;font:400 15px Lobster,cursive;border-radius:4px;transform:translate(-50%,-50%) rotate(-2deg)}
 .t-treasure .endpt{font-family:Lobster,cursive;font-weight:400;font-size:17px;color:#7c2d12}
 .t-treasure .stat b{font-family:Lobster,cursive;font-weight:400;font-size:26px}
@@ -309,15 +312,16 @@ function renderHome(){
   for(let i=1;i<all.length;i++){const p=all[i-1],q=all[i],k=(q.y-p.y)*.6;d+=` C${p.x},${p.y+k} ${q.x},${q.y-k} ${q.x},${q.y}`}
   const next=flat.find(x=>!s.includes(x.n));
   const deco=["🌳","🏡","🌲","⛰️","🌻","🏢","🌴","⛺","🌳","🏪","🌲","🌼","🏡","🌳","⛰️","🌲","🌻"];
-  const T=(new URLSearchParams(location.search).get("t")||"map");
+  const T=(new URLSearchParams(location.search).get("t")||"treasure");
   const CAR={travel:'✈️',map:'🚗',night:'🚀',treasure:'🏴‍☠️',metro:'🚇'}[T]||'🚗';
   document.getElementById('carI').textContent=CAR;
+  const TR=[["🌴","Пальма аралы"],["⛰️","Тау асуы"],["🏝️","Жасырын арал"],["🌋","Жанартау"],["🦪","Інжу маржан"],["🗝️","Алтын кілт"],["⚓","Зәкір"],["🧭","Компас"],["🥈","Күміс"],["🪙","Ежелгі тиын"],["🏺","Құмыра"],["🥇","Алтын"],["💍","Жүзік"],["🏆","Кубок"],["👑","Патша тәжі"],["💎","Гауһартас"],["💠","Бриллиант"]];
   const CITY=[["🇹🇷","Стамбул","🕌"],["🇫🇷","Париж","🗼"],["🇬🇧","Лондон","💂"],["🇮🇹","Рим","🍕"],["🇪🇸","Барселона","💃"],["🇳🇱","Амстердам","🌷"],["🇨🇿","Прага","🏰"],["🇪🇬","Каир","🐪"],["🇦🇪","Дубай","🏙️"],["🇮🇳","Дели","🐘"],["🇹🇭","Бангкок","🛕"],["🇮🇩","Бали","🌺"],["🇰🇷","Сеул","🎤"],["🇯🇵","Токио","🗻"],["🇦🇺","Сидней","🦘"],["🇺🇸","Нью-Йорк","🗽"],["🇧🇷","Рио","🎉"]];
   const MC=["#e11d48","#2563eb","#16a34a","#f59e0b","#7c3aed","#0891b2"];
   const D={map:deco,night:["🌙","⭐","🏙️","✨","🌃","🪐","⭐","🌌","✨","🏙️","🌙","⭐","🛸","✨","🌃","⭐","🌙"],
-           travel:["☁️","🛫","☁️","🧳","☁️","📸","☁️","🗺️","☁️","🎒","☁️","🌍","☁️","🧳","☁️","📸","☁️"],treasure:["🌴","⛰️","🦜","🏝️","🗿","🐚","🌊","🌴","🦀","⛵","🌋","🐙","🌴","🗿","⛰️","🦜","🏝️"],metro:[]}[T]||deco;
+           travel:["☁️","🛫","☁️","🧳","☁️","📸","☁️","🗺️","☁️","🎒","☁️","🌍","☁️","🧳","☁️","📸","☁️"],treasure:["🦜","🌊","🐚","⛵","🦀","🌊","🐙","🏴‍☠️","🦜","🌊","🐢","⛵","🐚","🦀","🌊","🦜","🐙"],metro:[]}[T]||deco;
   const ST={map:["🚩","СТАРТ"],night:["🚀","СТАРТ"],travel:["🇰🇿","Ұшу: Алматы"],treasure:["⛵","Сапар басталды!"],metro:["🚇","Старт"]}[T]||["🚩","СТАРТ"];
-  const FN={map:["🏆","Мәре: алғашқы клиент!"],night:["🌟","Мәре: алғашқы клиент!"],travel:["🏝️","Мальдив: алғашқы клиент!"],treasure:["💰","Қазына — алғашқы клиент!"],metro:["🏆","Соңғы бекет: алғашқы клиент"]}[T]||["🏆","Мәре"];
+  const FN={map:["🏆","Мәре: алғашқы клиент!"],night:["🌟","Мәре: алғашқы клиент!"],travel:["🏝️","Мальдив: алғашқы клиент!"],treasure:["💰","Қазына сандығы — алғашқы клиент!"],metro:["🏆","Соңғы бекет: алғашқы клиент"]}[T]||["🏆","Мәре"];
   let svg="";
   if(T==="night"){
     svg=`<defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="5"/></filter></defs>
@@ -344,9 +348,9 @@ function renderHome(){
   pts.forEach((p,i)=>{
     const done=s.includes(p.n), open=!!L[p.n], cls=done?'done':(open?'':'lock'), left=i%2===0;
     if(i===0||flat[i-1].mi!==p.mi) h+=`<div class="sign" style="--mc:${MC[p.mi]};left:${W*.5}px;top:${p.y-STEP/2-SIGN/2+ (i===0?-6:0)}px">${T==="travel"?`<i>✈ ${p.mi+1}-РЕЙС</i><b>${M[p.mi].t}</b>`:T==="metro"?`<i>${p.mi+1}</i>${M[p.mi].t}`:`${p.mi+1}-модуль · ${M[p.mi].t}`}</div>`;
-    h+=`<a class="pin ${cls}" href="#s${p.n}" style="--mc:${MC[p.mi]};left:${p.x}px;top:${p.y}px">${T==="travel"?`<div class="c">${CITY[i][2]}</div><div class="bd">${done?'✓':(open?CITY[i][0]:'🔒')}</div>`:`<div class="c ${cls?'':'grad'}">${done?'✓':(open?p.n:'🔒')}</div>`}</a>`;
+    h+=`<a class="pin ${cls}" href="#s${p.n}" style="--mc:${MC[p.mi]};left:${p.x}px;top:${p.y}px">${T==="travel"?`<div class="c">${CITY[i][2]}</div><div class="bd">${done?'✓':(open?CITY[i][0]:'🔒')}</div>`:T==="treasure"?`<div class="c">${TR[i][0]}</div><div class="bd">${done?'✓':(open?p.n:'🔒')}</div>`:`<div class="c ${cls?'':'grad'}">${done?'✓':(open?p.n:'🔒')}</div>`}</a>`;
     const lw=W*.6-40;
-    h+=`<a class="lab ${open||done?'':'lock'}" href="#s${p.n}" style="top:${p.y}px;width:${lw}px;${left?`left:${p.x+32}px`:`right:${W-p.x+32}px`}"><small>${T==="travel"?CITY[i][0]+' ':''}<span class="gtext">${T==="travel"?CITY[i][1].toUpperCase()+' · '+p.n:p.n+'-аялдама'}</span>${next&&next.n===p.n?' · '+CAR+' <span class="gtext">сіз осындасыз</span>':''}</small>${p.t}</a>`;
+    h+=`<a class="lab ${open||done?'':'lock'}" href="#s${p.n}" style="top:${p.y}px;width:${lw}px;${left?`left:${p.x+32}px`:`right:${W-p.x+32}px`}"><small>${T==="travel"?CITY[i][0]+' ':''}<span class="gtext">${T==="travel"?CITY[i][1].toUpperCase()+' · '+p.n:T==="treasure"?p.n+' · '+TR[i][1]:p.n+'-аялдама'}</span>${next&&next.n===p.n?' · '+CAR+' <span class="gtext">сіз осындасыз</span>':''}</small>${p.t}</a>`;
     if(i<pts.length-1) h+=`<div class="deco" style="left:${left?W*.08:W*.92}px;top:${p.y+STEP/2+8}px">${D[i]||""}</div>`;
     if(next&&next.n===p.n) h+=`<div class="car" style="left:${left?p.x-36:p.x+36}px;top:${p.y+18}px">${CAR}</div>`;
   });
