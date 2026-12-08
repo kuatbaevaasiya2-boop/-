@@ -39,7 +39,7 @@ h2{font-size:24px;margin:34px 0 6px;font-weight:800}
  background:#eaf7ee;
  background-image:linear-gradient(rgba(16,185,129,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,.07) 1px,transparent 1px),radial-gradient(circle at 85% 30%,#d6efff 0 60px,transparent 61px),radial-gradient(circle at 10% 70%,#d6efff 0 70px,transparent 71px);
  background-size:28px 28px,28px 28px,100% 100%,100% 100%}
-.mapbox svg{position:absolute;inset:0;pointer-events:none}
+.mapbox>svg{position:absolute;inset:0;pointer-events:none}
 .pin{position:absolute;transform:translate(-50%,-50%);z-index:2;text-decoration:none}
 .pin .c{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 16px Unbounded,sans-serif;border:4px solid #fff;box-shadow:0 6px 16px rgba(30,27,75,.25)}
 .pin.lock .c{background:#cbd5e1;font-size:16px}
@@ -163,6 +163,129 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
 .t-treasure .price h2{color:#e6cf9f}
 .t-treasure .price .btn{background:linear-gradient(135deg,#d8b46a,#a8823f);color:#2a1d10}
 .t-treasure .notes h3{font:italic 600 22px "Cormorant Garamond",serif}
+
+/* ===== A: ТҮНГІ АЛТЫН ЛЮКС ===== */
+.t-lux{--bg:#0c1f22;--card:#12302f;--ink:#f3ead6;--muted:#9fb5ae;--line:#1f4744;--blue:#d4af37;--violet:#b8902a;--gold:#d4af37;--ok:#7fc8a9}
+.t-lux body{background:var(--bg)}
+.t-lux .grad{background:linear-gradient(135deg,#f1d77a,#b8902a)}
+.t-lux .gtext{background:linear-gradient(135deg,#f6e08f,#c9a13b);-webkit-background-clip:text;background-clip:text}
+.t-lux .btn{color:#1a1206}
+.t-lux .btn.ghost{background:transparent;border:1px solid #d4af37;color:#f1d77a}
+.t-lux .hero{background:radial-gradient(ellipse at 85% -10%,rgba(212,175,55,.28),transparent 55%),linear-gradient(170deg,#123a3a,#0a191c)}
+.t-lux .tag{background:transparent;border:1px solid rgba(212,175,55,.6);color:#f1d77a;font:400 13px Forum,serif;letter-spacing:2px;text-transform:uppercase}
+.t-lux .t1{font:400 31px/1.1 Forum,serif;letter-spacing:3px;text-transform:uppercase;color:#f3ead6}
+.t-lux .t2{font:italic 600 60px/1.05 "Cormorant Garamond",serif;transform:none;background:linear-gradient(100deg,#b8902a,#fbe9a6 45%,#c9a13b 60%,#f6e08f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(212,175,55,.35))}
+.t-lux .t2:after{content:"— ✦ —";position:static;display:block;border:0;height:auto;font:400 16px Forum,serif;letter-spacing:6px;color:#d4af37;margin-top:6px;-webkit-text-fill-color:#d4af37}
+.t-lux .ava{background:transparent;border:1px solid #d4af37;font:italic 600 26px "Cormorant Garamond",serif;color:#f1d77a}
+.t-lux .stat,.t-lux .prog,.t-lux .g{box-shadow:none;border:1px solid var(--line)}
+.t-lux .stat b{font:600 34px "Cormorant Garamond",serif;color:#e9c96a}
+.t-lux .bar{background:#1f4744;height:6px}
+.t-lux h2{font:italic 600 34px "Cormorant Garamond",serif!important;color:#f3ead6}
+.t-lux .g .gi{width:30px;height:30px;color:#d4af37}
+.t-lux .g b{font:600 17px/1.25 "Cormorant Garamond",serif}
+.t-lux .mapbox{border:1px solid rgba(212,175,55,.35);background:
+ linear-gradient(rgba(212,175,55,.06) 1px,transparent 1px) 0 0/100% 64px,linear-gradient(90deg,rgba(212,175,55,.06) 1px,transparent 1px) 0 0/64px 100%,
+ radial-gradient(ellipse 160px 120px at 85% 25%,rgba(64,160,150,.22),transparent 70%),radial-gradient(ellipse 170px 130px at 10% 70%,rgba(64,160,150,.2),transparent 70%),linear-gradient(180deg,#0f2b2d,#0b1f22)}
+.t-lux .lab{background:rgba(18,48,47,.88);border:1px solid rgba(212,175,55,.25);border-radius:14px;color:#f3ead6;font:600 17px/1.2 "Cormorant Garamond",serif;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.t-lux .lab small{font:400 11px Forum,serif;letter-spacing:1.8px;text-transform:uppercase}
+.t-lux .lab.lock{color:#a9bdb6}
+.t-lux .pin .c{width:58px;height:58px;border:0;background:radial-gradient(circle at 35% 30%,#1d4a48,#0d2426)!important;color:#e9c96a;box-shadow:0 0 0 1.5px #d4af37,0 0 0 5px #0f2b2d,0 0 0 6px rgba(212,175,55,.4),0 0 22px rgba(212,175,55,.35)}
+.t-lux .pin .c svg{width:30px;height:30px;filter:drop-shadow(0 0 4px rgba(233,201,106,.7))}
+.t-lux .pin.lock .c{color:#8d7b4c;box-shadow:0 0 0 1px #6f6235,0 0 0 5px #0f2b2d,0 0 0 6px rgba(111,98,53,.4)}
+.t-lux .pin.lock .c svg{filter:none}
+.t-lux .pin.done .c{box-shadow:0 0 0 1.5px #7fc8a9,0 0 0 5px #0f2b2d,0 0 0 6px rgba(127,200,169,.5),0 0 22px rgba(127,200,169,.35)}
+.t-lux .pin .bd{position:absolute;right:-5px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:#0f2b2d;border:1px solid #6f6235;display:grid;place-items:center;color:#b39a5a}
+.t-lux .pin .bd svg{width:12px;height:12px}
+.t-lux .pin.done .bd{background:#7fc8a9;border-color:#7fc8a9;color:#0c1f22}
+.t-lux .pin.now .c{animation:haloL 2.2s ease-in-out infinite}
+@keyframes haloL{50%{box-shadow:0 0 0 1.5px #d4af37,0 0 0 5px #0f2b2d,0 0 0 6px rgba(212,175,55,.5),0 0 36px 12px rgba(233,201,106,.55)}}
+.t-lux .sign{background:#0f2b2d;color:#f1d77a;border:0;outline:none;box-shadow:0 0 0 1px #d4af37,0 0 0 4px #0f2b2d,0 0 0 5px rgba(212,175,55,.35);border-radius:99px;font:400 13px Forum,serif;letter-spacing:2px;text-transform:uppercase;padding:7px 16px}
+.t-lux .endpt{white-space:nowrap;font:italic 600 21px "Cormorant Garamond",serif;color:#f1d77a}
+.t-lux .endpt b{display:block;height:46px}
+.t-lux .endpt svg{width:42px;height:42px;color:#e9c96a;display:block;margin:0 auto;filter:drop-shadow(0 0 8px rgba(233,201,106,.7))}
+.t-lux .spark{position:absolute;transform:translate(-50%,-50%);color:#e9c96a;opacity:.7;font-size:14px;text-shadow:0 0 8px #e9c96a}
+.t-lux .wave{position:absolute;transform:translate(-50%,-50%);color:#3e8f86;opacity:.8}
+.t-lux .price{background:linear-gradient(160deg,#173f3d,#0a191c);border:1px solid rgba(212,175,55,.35)}
+.t-lux .price h2{color:#f1d77a}
+.t-lux .price .btn{background:linear-gradient(135deg,#f6e08f,#c9a13b);color:#1a1206}
+.t-lux .sheet{color:var(--ink)}
+
+/* ===== B: ПАСТЕЛЬ ЭСТЕТИКА ===== */
+.t-pastel{--bg:#fff8f5;--card:#fff;--ink:#4a3552;--muted:#9a8aa3;--line:#f3e6ee;--blue:#e07aa0;--violet:#9b7fd1;--gold:#e07aa0;--ok:#6cc4a1}
+.t-pastel body{background:var(--bg)}
+.t-pastel .grad{background:linear-gradient(135deg,#f9a8c9,#c4a7f0)}
+.t-pastel .gtext{background:linear-gradient(135deg,#e07aa0,#9b7fd1);-webkit-background-clip:text;background-clip:text}
+.t-pastel .btn{box-shadow:0 10px 24px rgba(224,122,160,.3)}
+.t-pastel .btn.ghost{background:#fff;border:2px solid #f6d6e4;color:#c25e88;box-shadow:none}
+.t-pastel .hero{color:var(--ink);background:radial-gradient(circle at 90% 10%,#ffe3c8 0,transparent 45%),radial-gradient(circle at 0% 100%,#d9f2e6 0,transparent 50%),linear-gradient(160deg,#ffe4ee,#efe3ff);border-radius:0 0 36px 36px}
+.t-pastel .tag{background:rgba(255,255,255,.75);color:#c25e88}
+.t-pastel .t1{font:800 30px/1.1 "Montserrat Alternates",sans-serif;color:#4a3552}
+.t-pastel .t2{font:700 60px/1 Caveat,cursive;color:#e07aa0;transform:rotate(-3deg);margin-top:4px}
+.t-pastel .t2:after{content:"";left:2px;right:10px;bottom:4px;height:10px;border:0;border-radius:8px;background:rgba(196,167,240,.45);z-index:-1}
+.t-pastel .hero p{opacity:1;color:#6e5a78}
+.t-pastel .ava{background:#fff;color:#e07aa0;font:700 24px "Montserrat Alternates",sans-serif}
+.t-pastel .author small{opacity:1!important;color:#9a8aa3}
+.t-pastel .stat,.t-pastel .prog,.t-pastel .g{box-shadow:0 10px 26px rgba(155,127,209,.10);border-radius:22px}
+.t-pastel .stat b{font:800 26px "Montserrat Alternates",sans-serif;color:#e07aa0}
+.t-pastel .bar{background:#f6eaf1}
+.t-pastel h2{font:800 23px "Montserrat Alternates",sans-serif!important}
+.t-pastel .g .gi{width:30px;height:30px;color:#b07fd8}
+.t-pastel .mapbox{border-radius:32px;background:
+ radial-gradient(ellipse 170px 140px at 85% 18%,#ffe3ec,transparent 70%),radial-gradient(ellipse 170px 140px at 12% 40%,#e3f6ee,transparent 70%),
+ radial-gradient(ellipse 180px 150px at 88% 62%,#efe6ff,transparent 70%),radial-gradient(ellipse 170px 140px at 10% 86%,#fff0dc,transparent 70%),#fffaf7}
+.t-pastel .lab{background:#fff;border-radius:18px;box-shadow:0 10px 24px rgba(155,127,209,.13);font-size:14px;font-weight:600;color:#4a3552}
+.t-pastel .lab small{font-size:10.5px;letter-spacing:.6px}
+.t-pastel .lab.lock{color:#a395aa;background:rgba(255,255,255,.85)}
+.t-pastel .pin .c{width:60px;height:60px;border:4px solid #fff;color:var(--ic);background:color-mix(in srgb,var(--ic) 16%,#fff)!important;box-shadow:0 10px 22px color-mix(in srgb,var(--ic) 30%,transparent)}
+.t-pastel .pin .c svg{width:32px;height:32px;fill:color-mix(in srgb,var(--ic) 30%,transparent)}
+.t-pastel .pin.lock .c{opacity:.85}
+.t-pastel .pin.done .c{border-color:#bfead6}
+.t-pastel .pin .bd{position:absolute;right:-5px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#b9a9c4;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+.t-pastel .pin .bd svg{width:12px;height:12px;fill:none}
+.t-pastel .pin.done .bd{background:#6cc4a1;color:#fff}
+.t-pastel .pin.now .c{animation:haloP 2s ease-in-out infinite}
+@keyframes haloP{50%{box-shadow:0 0 0 8px rgba(249,168,201,.35),0 10px 22px rgba(224,122,160,.3)}}
+.t-pastel .sign{background:linear-gradient(135deg,#f9a8c9,#c4a7f0);color:#fff;border:0;outline:none;border-radius:99px;font:700 12px "Montserrat Alternates",sans-serif;padding:8px 16px;box-shadow:0 8px 18px rgba(196,167,240,.4)}
+.t-pastel .endpt{white-space:nowrap;font:700 26px Caveat,cursive;color:#c25e88}
+.t-pastel .endpt b{display:block;height:48px}
+.t-pastel .endpt svg{width:44px;height:44px;color:#e0a800;fill:rgba(255,214,102,.45);display:block;margin:0 auto}
+.t-pastel .spark{position:absolute;transform:translate(-50%,-50%);color:#f4a3c4;font-size:16px}
+.t-pastel .wave{position:absolute;transform:translate(-50%,-50%);color:#9ad8c0}
+.t-pastel .price{background:linear-gradient(150deg,#f9a8c9,#c4a7f0)}
+.t-pastel .price .btn{background:#fff;color:#c25e88}
+
+/* ===== C: АЛҒАШҚЫ ҚАЗЫНА КАРТАСЫ (түрлі түсті белгілер) ===== */
+.t-old{--bg:#f6ecd2;--card:#fffaf0;--ink:#3b2412;--muted:#8a6a4a;--line:#e5d3ad;--blue:#9a3412;--violet:#7c2d12;--ok:#15803d}
+.t-old body{background:var(--bg)}
+.t-old .grad{background:linear-gradient(135deg,#b45309,#7c2d12)}
+.t-old .gtext{background:linear-gradient(135deg,#b45309,#7c2d12);-webkit-background-clip:text;background-clip:text}
+.t-old .hero{background:radial-gradient(circle at 30% 0,#a16207,transparent 60%),linear-gradient(160deg,#78350f,#3b1d08)}
+.t-old .tag{color:#fef3c7}
+.t-old .t1{font:400 40px/1.1 Lobster,cursive;color:#fef3c7}
+.t-old .t2{font:400 46px/1.2 "Bad Script",cursive;color:#fbbf24;transform:rotate(-3deg)}
+.t-old .t2:after{border-bottom-color:#fbbf24}
+.t-old .ava{font:400 26px Lobster,cursive;color:#fef3c7}
+.t-old h2{font-family:Lobster,cursive!important;font-weight:400!important;font-size:30px!important}
+.t-old .g .gi{width:30px;height:30px;color:#9a3412}
+.t-old .g b{font-family:Lobster,cursive;font-weight:400;font-size:16px}
+.t-old .stat b{font-family:Lobster,cursive;font-weight:400;font-size:28px;color:#9a3412}
+.t-old .mapbox{border:3px solid #c2a477;box-shadow:inset 0 0 50px rgba(120,60,10,.35);background:radial-gradient(circle at 82% 30%,#b8d8d0 0 55px,transparent 56px),radial-gradient(circle at 14% 70%,#b8d8d0 0 65px,transparent 66px),radial-gradient(circle at 85% 88%,#b8d8d0 0 45px,transparent 46px),#f3e2b8}
+.t-old .lab{font-family:"Bad Script",cursive;font-size:15px;font-weight:700;background:rgba(255,250,235,.94);box-shadow:0 0 0 1px #d6bc8a,0 4px 10px rgba(120,60,10,.12)}
+.t-old .lab small{font-family:Lobster,cursive;font-weight:400;font-size:13.5px;text-transform:none;letter-spacing:0}
+.t-old .pin .c{width:60px;height:60px;border:0;color:var(--ic);background:radial-gradient(circle at 35% 30%,#fffbeb,#f8e7b9 70%)!important;box-shadow:0 0 0 3px #f3e2b8,0 0 0 6px #b8862b,0 0 0 8px #f3e2b8,0 0 0 9px #7c4a1e,0 6px 14px rgba(120,60,10,.3)}
+.t-old .pin .c svg{width:34px;height:34px;fill:color-mix(in srgb,var(--ic) 35%,transparent)}
+.t-old .pin.done .c{box-shadow:0 0 0 3px #f3e2b8,0 0 0 6px #15803d,0 0 0 8px #f3e2b8,0 0 0 9px #15803d,0 6px 14px rgba(21,128,61,.3)}
+.t-old .pin .bd{position:absolute;right:-9px;bottom:-7px;width:24px;height:24px;border-radius:50%;background:#7c2d12;color:#fef3c7;display:grid;place-items:center;border:2px solid #f3e2b8}
+.t-old .pin .bd svg{width:12px;height:12px;fill:none}
+.t-old .pin.done .bd{background:#15803d}
+.t-old .pin.now .c{animation:haloO 2s ease-in-out infinite}
+@keyframes haloO{50%{box-shadow:0 0 0 3px #f3e2b8,0 0 0 6px #b8862b,0 0 0 8px #f3e2b8,0 0 0 9px #7c4a1e,0 0 26px 10px rgba(251,191,36,.6)}}
+.t-old .sign{background:#7c4a1e;color:#fef3c7;outline:2px solid #5b3412;border:3px solid #a16207;font:400 15px Lobster,cursive;border-radius:4px;transform:translate(-50%,-50%) rotate(-2deg)}
+.t-old .endpt{white-space:nowrap;font:400 19px Lobster,cursive;color:#7c2d12}
+.t-old .endpt b{display:block;height:50px}
+.t-old .endpt svg{width:48px;height:48px;color:#b45309;fill:rgba(251,191,36,.5);display:block;margin:0 auto}
+.t-old .spark{position:absolute;transform:translate(-50%,-50%);color:#b45309;font-size:15px;opacity:.7}
+.t-old .wave{position:absolute;transform:translate(-50%,-50%);color:#5f9488}
 /* ===== МЕТРО СХЕМАСЫ ===== */
 .t-metro{--bg:#f3f4f6;--card:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--blue:#111827;--violet:#e11d48}
 .t-metro body{background:var(--bg)}
@@ -217,6 +340,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
 .t-travel .car{font-size:34px;transform:translate(-50%,-120%) rotate(35deg)}
 .t-travel .endpt{font-family:"Montserrat Alternates",sans-serif;color:#0c1f3f}
 .t-travel .price{background:linear-gradient(135deg,#0369a1,#f43f5e)}
+.t-treasure .pin .c,.t-lux .pin .c,.t-pastel .pin .c,.t-old .pin .c{display:flex!important;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -329,29 +453,31 @@ let want=null;
 
 function renderHome(){
   const T=(new URLSearchParams(location.search).get("t")||"treasure");
+  const TL=["treasure","lux","pastel","old"].includes(T);
   const s=seen(), box=document.getElementById("road");
   const W=box.clientWidth||360, STEP=118, TOP=175, SIGN=46;
   const xs=[0.2,0.8], pts=[]; let y=TOP;
   flat.forEach((x,i)=>{ if(i>0&&flat[i-1].mi!==x.mi) y+=SIGN; pts.push({x:W*xs[i%2],y,...x}); y+=STEP; });
-  const H=y+(T==="treasure"?100:70);
+  const H=y+(TL?100:70);
   box.style.height=H+"px";
-  const all=[{x:W*.5,y:40},...pts,{x:W*.5,y:H-(T==="treasure"?98:60)}];
+  const all=[{x:W*.5,y:40},...pts,{x:W*.5,y:H-(TL?98:60)}];
   let d=`M${all[0].x},${all[0].y}`;
   for(let i=1;i<all.length;i++){const p=all[i-1],q=all[i],k=(q.y-p.y)*.6;d+=` C${p.x},${p.y+k} ${q.x},${q.y-k} ${q.x},${q.y}`}
   const next=flat.find(x=>!s.includes(x.n));
   const deco=["🌳","🏡","🌲","⛰️","🌻","🏢","🌴","⛺","🌳","🏪","🌲","🌼","🏡","🌳","⛰️","🌲","🌻"];
   const CAR={travel:'✈️',map:'🚗',night:'🚀',treasure:'🏴‍☠️',metro:'🚇'}[T]||'🚗';
   const ci=document.getElementById('carI'); if(ci) ci.textContent=CAR;
-  if(T==='treasure') document.querySelector('#road').previousElementSibling.textContent='Әр аялдама — бір сабақ. Жарқырап тұрған белгі — сіз қазір тұрған жер.';
+  if(TL) document.querySelector('#road').previousElementSibling.textContent='Әр аялдама — бір сабақ. Жарқырап тұрған белгі — сіз қазір тұрған жер.';
   const IC={palm:`<path d="M12.5 21.5c0-4.5.4-8 1.3-11"/><path d="M13.8 10.5C11.6 7.6 8 7 5.3 8.6"/><path d="M13.8 10.5c2.2-3 5.8-3.5 8.4-1.6"/><path d="M13.8 10.5c-.8-3.4-3.6-5.2-6.4-5.2"/><path d="M13.8 10.5c1.3-3.4 4.2-4.6 6.9-3.8"/><path d="M6 21.5h13"/>`,mountain:`<path d="M2 20L9 7l4 6 2.8-3.8L22 20z"/><path d="M7.4 10l1.6 1.4 1.6-1.4"/><path d="M2 20h20"/>`,island:`<path d="M3 17.5c3.5-2 14.5-2 18 0"/><path d="M4 21c1.8-.8 3.6-.8 5.4 0s3.6.8 5.4 0 3.6-.8 5.2 0"/><path d="M12 16.5c0-2.8.3-5 1-7"/><path d="M13 9.5c-1.5-2-4-2.2-5.8-1"/><path d="M13 9.5c1.5-2 4-2.2 5.8-.8"/><path d="M13 9.5c-.3-2-1.8-3.4-3.6-3.6"/>`,volcano:`<path d="M3 21l5.5-9.5h7L21 21z"/><path d="M8.5 11.5l1.7 2 1.8-1.6 1.8 1.6 1.7-2"/><path d="M12 8.5c-1-1.4.9-2.4 0-4"/><path d="M9.2 8.2c-.8-1 .4-1.8-.2-3"/><path d="M14.8 8.2c.8-1-.4-1.8.2-3"/>`,pearl:`<path d="M3 13.5C3 8.8 7 5 12 5s9 3.8 9 8.5c-3 1.8-15 1.8-18 0z"/><path d="M12 5v9.5M8 6l2 8.5M16 6l-2 8.5M5 8.5l3 6M19 8.5l-3 6"/><circle cx="12" cy="18.3" r="2.3"/>`,key:`<circle cx="7" cy="12" r="3.6"/><circle cx="7" cy="12" r="1.2"/><path d="M10.6 12H21M18 12v3M15.5 12v2"/>`,anchor:`<circle cx="12" cy="4.8" r="2"/><path d="M12 6.8V21M8.2 10h7.6"/><path d="M4.2 14c0 4 3.5 7 7.8 7s7.8-3 7.8-7"/><path d="M4.2 14L2.7 15.6M4.2 14l1.6 1.4M19.8 14l1.5 1.6M19.8 14l-1.6 1.4"/>`,compass:`<circle cx="12" cy="12" r="9"/><path d="M12 5.5l2 6.5-2 6.5-2-6.5z"/><path d="M12 1.8v1.6M12 20.6v1.6M1.8 12h1.6M20.6 12h1.6"/>`,silver:`<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="6"/><path d="M12 8.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z"/>`,coins:`<ellipse cx="12" cy="7" rx="7" ry="2.8"/><path d="M5 7v3.6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V7"/><path d="M5 10.6v3.6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-3.6"/><path d="M5 14.2v3.4c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-3.4"/>`,amphora:`<path d="M9 2.8h6M10 2.8v2.4C7 6.6 5.6 9 5.6 12.4c0 3 2 5.9 4 7.4v1.4h4.8v-1.4c2-1.5 4-4.4 4-7.4C18.4 9 17 6.6 14 5.2V2.8"/><path d="M6.6 8C4.2 8 4.2 11.2 6 12.2M17.4 8c2.4 0 2.4 3.2.6 4.2M6.4 13.5h11.2"/>`,gold:`<path d="M2.5 20.5l2-5h6l2 5z"/><path d="M11.5 20.5l2-5h6l2 5z"/><path d="M7 15.5l2-5h6l2 5z"/><path d="M18.5 4v3M17 5.5h3"/>`,ring:`<circle cx="12" cy="15" r="6"/><circle cx="12" cy="15" r="4.6"/><path d="M9.5 6.6L12 9.2l2.5-2.6L13 4.4h-2z"/>`,trophy:`<path d="M8 3.5h8v5.5a4 4 0 01-8 0z"/><path d="M8 5.5H5c0 3 1.5 4.6 3 4.6M16 5.5h3c0 3-1.5 4.6-3 4.6M12 13v3.5M9.4 16.5h5.2v3H9.4zM8 21h8"/>`,crown:`<path d="M3 8l4.2 4.2L12 5l4.8 7.2L21 8l-2 11H5z"/><path d="M5 19h14"/><circle cx="3" cy="7.6" r=".9"/><circle cx="12" cy="4.4" r=".9"/><circle cx="21" cy="7.6" r=".9"/><path d="M10 15.5h4"/>`,gem:`<path d="M6 4h12l4 5-10 12L2 9z"/><path d="M2 9h20M9 4L7.6 9 12 21l4.4-12L15 4"/>`,brilliant:`<path d="M12 3l6.4 2.6L21 12l-2.6 6.4L12 21l-6.4-2.6L3 12l2.6-6.4z"/><path d="M12 7l3.5 1.5L17 12l-1.5 3.5L12 17l-3.5-1.5L7 12l1.5-3.5z"/><path d="M12 3v4M21 12h-4M12 21v-4M3 12h4M18.4 5.6l-2.9 2.9M18.4 18.4l-2.9-2.9M5.6 18.4l2.9-2.9M5.6 5.6l2.9 2.9"/>`,chest:`<path d="M3 11h18v9H3z"/><path d="M3 11c0-3.4 4-6 9-6s9 2.6 9 6"/><path d="M3 14.5h18M7.5 5.8V11M16.5 5.8V11"/><path d="M10.6 13h2.8v3.4h-2.8z"/><path d="M20 2v2.4M18.8 3.2h2.4M3.5 2.6v1.8M2.6 3.5h1.8"/>`,ship:`<path d="M3.5 17h17l-2.5 3.5h-12z"/><path d="M12 3.5V17"/><path d="M12 4.5l6.5 10.5H12"/><path d="M12 7l-5 8h5"/><path d="M12 3.5l3 1.2-3 1.2"/>`,lock:`<path d="M8 11V8a4 4 0 018 0v3"/><path d="M6 11h12v9H6z"/>`,check:`<path d="M5 12.5l4.5 4.5L19 7"/>`};
   const ico=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.35}" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+  const ICC=["#2f9e44","#5b6b82","#0c9a9a","#e8590c","#d6336c","#c99a06","#1c4e80","#b0651f","#8d99a6","#d9a300","#c4622d","#e0a000","#c9a227","#d9a300","#e0a800","#1c7ed6","#0ea5c6"];
   const TR=[["palm","Пальма аралы"],["mountain","Тау асуы"],["island","Жасырын арал"],["volcano","Жанартау"],["pearl","Інжу маржан"],["key","Алтын кілт"],["anchor","Зәкір"],["compass","Компас"],["silver","Күміс"],["coins","Ежелгі тиындар"],["amphora","Құмыра"],["gold","Алтын"],["ring","Жүзік"],["trophy","Кубок"],["crown","Патша тәжі"],["gem","Гауһартас"],["brilliant","Бриллиант"]];
   const CITY=[["🇹🇷","Стамбул","🕌"],["🇫🇷","Париж","🗼"],["🇬🇧","Лондон","💂"],["🇮🇹","Рим","🍕"],["🇪🇸","Барселона","💃"],["🇳🇱","Амстердам","🌷"],["🇨🇿","Прага","🏰"],["🇪🇬","Каир","🐪"],["🇦🇪","Дубай","🏙️"],["🇮🇳","Дели","🐘"],["🇹🇭","Бангкок","🛕"],["🇮🇩","Бали","🌺"],["🇰🇷","Сеул","🎤"],["🇯🇵","Токио","🗻"],["🇦🇺","Сидней","🦘"],["🇺🇸","Нью-Йорк","🗽"],["🇧🇷","Рио","🎉"]];
   const MC=["#e11d48","#2563eb","#16a34a","#f59e0b","#7c3aed","#0891b2"];
   const D={map:deco,night:["🌙","⭐","🏙️","✨","🌃","🪐","⭐","🌌","✨","🏙️","🌙","⭐","🛸","✨","🌃","⭐","🌙"],
            travel:["☁️","🛫","☁️","🧳","☁️","📸","☁️","🗺️","☁️","🎒","☁️","🌍","☁️","🧳","☁️","📸","☁️"],treasure:["🦜","🌊","🐚","⛵","🦀","🌊","🐙","🏴‍☠️","🦜","🌊","🐢","⛵","🐚","🦀","🌊","🦜","🐙"],metro:[]}[T]||deco;
-  const ST={map:["🚩","СТАРТ"],night:["🚀","СТАРТ"],travel:["🇰🇿","Ұшу: Алматы"],treasure:["<span style='display:inline-block;width:34px;height:34px;color:#a8823f'>"+ico("ship")+"</span>","Сапар басталды"],metro:["🚇","Старт"]}[T]||["🚩","СТАРТ"];
-  const FN={map:["🏆","Мәре: алғашқы клиент!"],night:["🌟","Мәре: алғашқы клиент!"],travel:["🏝️","Мальдив: алғашқы клиент!"],treasure:[ico("chest",1.2),"Қазына — алғашқы клиент"],metro:["🏆","Соңғы бекет: алғашқы клиент"]}[T]||["🏆","Мәре"];
+  const ST={map:["🚩","СТАРТ"],night:["🚀","СТАРТ"],travel:["🇰🇿","Ұшу: Алматы"],treasure:["<span style='display:inline-block;width:34px;height:34px;color:var(--gold,#a8823f)'>"+ico("ship")+"</span>","Сапар басталды"],metro:["🚇","Старт"]}[TL?"treasure":T]||["🚩","СТАРТ"];
+  const FN={map:["🏆","Мәре: алғашқы клиент!"],night:["🌟","Мәре: алғашқы клиент!"],travel:["🏝️","Мальдив: алғашқы клиент!"],treasure:[ico("chest",1.2),"Қазына — алғашқы клиент"],metro:["🏆","Соңғы бекет: алғашқы клиент"]}[TL?"treasure":T]||["🏆","Мәре"];
   let svg="";
   if(T==="night"){
     svg=`<defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="5"/></filter></defs>
@@ -361,10 +487,11 @@ function renderHome(){
   } else if(T==="travel"){
     svg=`<path d="${d}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/>
     <path d="${d}" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 9"/>`;
-  } else if(T==="treasure"){
-    const rose=(cx,cy,r)=>`<g transform="translate(${cx},${cy})" stroke="#a8823f" fill="none" opacity=".22" stroke-width="1"><circle r="${r}"/><circle r="${r*.8}"/><path d="M0,-${r*1.15} L${r*.14},0 0,${r*1.15} -${r*.14},0Z M-${r*1.15},0 L0,${r*.14} ${r*1.15},0 0,-${r*.14}Z" fill="#a8823f" fill-opacity=".25"/><path d="M-${r*.6},-${r*.6} L${r*.6},${r*.6} M${r*.6},-${r*.6} L-${r*.6},${r*.6}"/></g>`;
-    svg=rose(W*.86,H*.36,44)+rose(W*.14,H*.74,36)+`<path d="${d}" fill="none" stroke="#e2cfa6" stroke-width="16" stroke-linecap="round" opacity=".55"/>
-    <path d="${d}" fill="none" stroke="#9c6b3a" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="7 7"/>`;
+  } else if(TL){
+    const PC={treasure:["#e2cfa6",".55","#9c6b3a","7 7",1.8,"#a8823f"],lux:["#d4af37",".10","#d4af37","2 9",2.6,"#d4af37"],pastel:["#ffffff",".95","#f08fb0","0.1 12",6,"#c4a7e7"],old:["#c9a46a",".35","#b91c1c","1 13",4,"#7c4a1e"]}[T];
+    const rose=(cx,cy,r)=>`<g transform="translate(${cx},${cy})" stroke="${PC[5]}" fill="none" opacity="${T==="lux"?.35:.22}" stroke-width="1"><circle r="${r}"/><circle r="${r*.8}"/><path d="M0,-${r*1.15} L${r*.14},0 0,${r*1.15} -${r*.14},0Z M-${r*1.15},0 L0,${r*.14} ${r*1.15},0 0,-${r*.14}Z" fill="${PC[5]}" fill-opacity=".25"/><path d="M-${r*.6},-${r*.6} L${r*.6},${r*.6} M${r*.6},-${r*.6} L-${r*.6},${r*.6}"/></g>`;
+    svg=rose(W*.86,H*.36,44)+rose(W*.14,H*.74,36)+`<path d="${d}" fill="none" stroke="${PC[0]}" stroke-width="${T==="pastel"?20:16}" stroke-linecap="round" opacity="${PC[1]}"/>
+    <path d="${d}" fill="none" stroke="${PC[2]}" stroke-width="${PC[4]}" stroke-linecap="round" stroke-dasharray="${PC[3]}"/>`;
   } else if(T==="metro"){
     for(let i=1;i<all.length;i++){const p=all[i-1],q=all[i],my=(p.y+q.y)/2,c=MC[(pts[Math.min(i-1,pts.length-1)]||pts[0]).mi];
       const r=18,dir=q.x>p.x?1:(q.x<p.x?-1:0);
@@ -377,15 +504,15 @@ function renderHome(){
   h+=`<div class="endpt" style="left:${W*.5}px;top:24px"><b>${ST[0]}</b></div><div class="endpt" style="left:${W*.5+26}px;top:42px;transform:translateY(-50%);text-align:left;white-space:nowrap">${ST[1]}</div>`;
   pts.forEach((p,i)=>{
     const done=s.includes(p.n), open=!!L[p.n], cls=done?'done':(open?'':'lock'), left=i%2===0;
-    if(i===0||flat[i-1].mi!==p.mi) h+=`<div class="sign" style="--mc:${MC[p.mi]};left:${W*.5}px;top:${p.y-STEP/2-SIGN/2+ (i===0?-6:0)}px">${T==="treasure"?`${["I","II","III","IV","V","VI"][p.mi]} · ${M[p.mi].t}`:T==="travel"?`<i>✈ ${p.mi+1}-РЕЙС</i><b>${M[p.mi].t}</b>`:T==="metro"?`<i>${p.mi+1}</i>${M[p.mi].t}`:`${p.mi+1}-модуль · ${M[p.mi].t}`}</div>`;
-    h+=`<a class="pin ${cls} ${next&&next.n===p.n?'now':''}" href="#s${p.n}" style="--mc:${MC[p.mi]};left:${p.x}px;top:${p.y}px">${T==="travel"?`<div class="c">${CITY[i][2]}</div><div class="bd">${done?'✓':(open?CITY[i][0]:'🔒')}</div>`:T==="treasure"?`<div class="c">${ico(TR[i][0])}</div>${done?`<div class="bd">${ico('check',2.4)}</div>`:(open?'':`<div class="bd">${ico('lock',2)}</div>`)}`:`<div class="c ${cls?'':'grad'}">${done?'✓':(open?p.n:'🔒')}</div>`}</a>`;
+    if(i===0||flat[i-1].mi!==p.mi) h+=`<div class="sign" style="--mc:${MC[p.mi]};left:${W*.5}px;top:${p.y-STEP/2-SIGN/2+ (i===0?-6:0)}px">${TL?`${["I","II","III","IV","V","VI"][p.mi]} · ${M[p.mi].t}`:T==="travel"?`<i>✈ ${p.mi+1}-РЕЙС</i><b>${M[p.mi].t}</b>`:T==="metro"?`<i>${p.mi+1}</i>${M[p.mi].t}`:`${p.mi+1}-модуль · ${M[p.mi].t}`}</div>`;
+    h+=`<a class="pin ${cls} ${next&&next.n===p.n?'now':''}" href="#s${p.n}" style="--mc:${MC[p.mi]};left:${p.x}px;top:${p.y}px">${T==="travel"?`<div class="c">${CITY[i][2]}</div><div class="bd">${done?'✓':(open?CITY[i][0]:'🔒')}</div>`:TL?`<div class="c" style="--ic:${ICC[i]}">${ico(TR[i][0],T==="old"||T==="pastel"?1.6:1.35)}</div>${done?`<div class="bd">${ico('check',2.4)}</div>`:(open?'':`<div class="bd">${ico('lock',2)}</div>`)}`:`<div class="c ${cls?'':'grad'}">${done?'✓':(open?p.n:'🔒')}</div>`}</a>`;
     const lw=W*.6-40;
-    h+=`<a class="lab ${open||done?'':'lock'}" href="#s${p.n}" style="top:${p.y}px;width:${lw}px;${left?`left:${p.x+32}px`:`right:${W-p.x+32}px`}"><small>${T==="travel"?CITY[i][0]+' ':''}<span class="gtext">${T==="travel"?CITY[i][1].toUpperCase()+' · '+p.n:T==="treasure"?p.n+' · '+TR[i][1]:p.n+'-аялдама'}</span>${next&&next.n===p.n?(T==='treasure'?' · <span class="gtext">сіз осындасыз</span>':' · '+CAR+' <span class="gtext">сіз осындасыз</span>'):''}</small>${p.t}</a>`;
-    if(i<pts.length-1&&T==='treasure') h+=i%3===1?`<div class="wave" style="left:${left?W*.09:W*.91}px;top:${p.y+STEP/2+8}px"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M1 5c3-3 5-3 8 0s5 3 8 0 5-3 8 0 5 3 8 0"/><path d="M5 11c3-3 5-3 8 0s5 3 8 0 5-3 8 0"/></svg></div>`:`<div class="spark" style="left:${left?W*.08:W*.92}px;top:${p.y+STEP/2+8}px">${i%3===0?'✦':'✧'}</div>`;
+    h+=`<a class="lab ${open||done?'':'lock'}" href="#s${p.n}" style="top:${p.y}px;width:${lw}px;${left?`left:${p.x+32}px`:`right:${W-p.x+32}px`}"><small>${T==="travel"?CITY[i][0]+' ':''}<span class="gtext">${T==="travel"?CITY[i][1].toUpperCase()+' · '+p.n:TL?p.n+' · '+TR[i][1]:p.n+'-аялдама'}</span>${next&&next.n===p.n?(TL?' · <span class="gtext">сіз осындасыз</span>':' · '+CAR+' <span class="gtext">сіз осындасыз</span>'):''}</small>${p.t}</a>`;
+    if(i<pts.length-1&&TL) h+=i%3===1?`<div class="wave" style="left:${left?W*.09:W*.91}px;top:${p.y+STEP/2+8}px"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M1 5c3-3 5-3 8 0s5 3 8 0 5-3 8 0 5 3 8 0"/><path d="M5 11c3-3 5-3 8 0s5 3 8 0 5-3 8 0"/></svg></div>`:`<div class="spark" style="left:${left?W*.08:W*.92}px;top:${p.y+STEP/2+8}px">${i%3===0?'✦':'✧'}</div>`;
     else if(i<pts.length-1) h+=`<div class="deco" style="left:${left?W*.08:W*.92}px;top:${p.y+STEP/2+8}px">${D[i]||""}</div>`;
-    if(next&&next.n===p.n&&T!=='treasure') h+=`<div class="car" style="left:${left?p.x-36:p.x+36}px;top:${p.y+18}px">${CAR}</div>`;
+    if(next&&next.n===p.n&&!TL) h+=`<div class="car" style="left:${left?p.x-36:p.x+36}px;top:${p.y+18}px">${CAR}</div>`;
   });
-  h+=`<div class="endpt" style="left:${W*.5}px;top:${H-(T==="treasure"?62:56)}px"><b>${FN[0]}</b>${FN[1]}</div>`;
+  h+=`<div class="endpt" style="left:${W*.5}px;top:${H-(TL?62:56)}px"><b>${FN[0]}</b>${FN[1]}</div>`;
   box.innerHTML=h;
   const pc=Math.round(s.length/flat.length*100);
   document.getElementById("progBar").style.width=pc+"%";
