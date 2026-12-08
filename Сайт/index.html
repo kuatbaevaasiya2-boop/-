@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Таргетологтың жол картасы</title>
 <meta name="theme-color" content="#4f46e5">
+<script>document.documentElement.className="t-"+(new URLSearchParams(location.search).get("t")||"map")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Caveat:wght@700&family=Pacifico&family=Montserrat+Alternates:wght@800&family=Lobster&family=Bad+Script&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#2563eb;--violet:#7c3aed;--ink:#1e1b4b;--muted:#64748b;--line:#e2e8f0;--bg:#f8faff;--ok:#10b981}
+:root{--blue:#2563eb;--violet:#7c3aed;--ink:#1e1b4b;--muted:#64748b;--line:#e2e8f0;--bg:#f8faff;--card:#fff;--ok:#10b981}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 .wrap{max-width:640px;margin:0 auto;padding:0 18px}
 .grad{background:linear-gradient(135deg,var(--blue),var(--violet))}
 .gtext{background:linear-gradient(135deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;color:#fff;text-align:center;text-decoration:none;cursor:pointer;background:linear-gradient(135deg,var(--blue),var(--violet));box-shadow:0 8px 24px rgba(79,70,229,.3)}
-.btn.ghost{background:#fff;color:var(--blue);box-shadow:none;border:2px solid var(--line)}
+.btn.ghost{background:var(--card);color:var(--blue);box-shadow:none;border:2px solid var(--line)}
 .hidden{display:none!important}
 /* hero */
 .hero{color:#fff;padding:48px 0 36px;border-radius:0 0 32px 32px}
@@ -25,12 +26,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 .author{display:flex;align-items:center;gap:12px;margin-top:22px}
 .ava{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:22px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:-22px 0 8px}
-.stat{background:#fff;border-radius:18px;padding:14px 8px;text-align:center;box-shadow:0 6px 20px rgba(30,27,75,.07)}
+.stat{background:var(--card);border-radius:18px;padding:14px 8px;text-align:center;box-shadow:0 6px 20px rgba(30,27,75,.07)}
 .stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
 h2{font-size:24px;margin:34px 0 6px;font-weight:800}
 .sub{color:var(--muted);margin-bottom:18px}
 /* progress */
-.prog{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(30,27,75,.06);margin-top:18px}
+.prog{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(30,27,75,.06);margin-top:18px}
 .bar{height:10px;background:#eef2ff;border-radius:99px;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .5s}
 /* map */
@@ -60,7 +61,7 @@ h2{font-size:24px;margin:34px 0 6px;font-weight:800}
 h2{font-family:Unbounded,sans-serif;font-weight:700;font-size:21px!important}
 /* guides */
 .guides{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.g{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(30,27,75,.06)}
+.g{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(30,27,75,.06)}
 .g div{font-size:28px}.g b{display:block;font-size:15px;margin-top:6px;line-height:1.3}
 /* price */
 .price{color:#fff;border-radius:24px;padding:24px;margin:34px 0 20px}
@@ -69,13 +70,13 @@ h2{font-family:Unbounded,sans-serif;font-weight:700;font-size:21px!important}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
 /* gate */
 .modal{position:fixed;inset:0;background:rgba(30,27,75,.55);display:flex;align-items:flex-end;z-index:9}
-.sheet{background:#fff;width:100%;max-width:640px;margin:0 auto;border-radius:28px 28px 0 0;padding:26px 20px 34px}
+.sheet{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:28px 28px 0 0;padding:26px 20px 34px}
 .sheet h3{font-size:22px}.sheet p{color:var(--muted);margin:6px 0 16px}
 .sheet input{width:100%;font-size:17px;padding:15px;border:2px solid var(--line);border-radius:14px;margin-bottom:12px;outline:none}
 .sheet input:focus{border-color:var(--violet)}
 .err{color:#e11d48;font-size:14px;margin:-4px 0 10px}
 /* lesson */
-.top{position:sticky;top:0;background:rgba(248,250,255,.92);backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;background:var(--bg);backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:12px;height:56px}
 .back{font-size:15px;color:var(--blue);text-decoration:none;font-weight:600}
 .video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;margin:18px 0 14px;background:#1e1b4b}
@@ -85,13 +86,78 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
 .lt{font-size:24px;line-height:1.25;font-weight:800}
 .meta{color:var(--muted);font-size:14px;margin:4px 0 18px}
 .notes h3{font-size:19px;margin:24px 0 10px}
-.notes table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px;box-shadow:0 4px 14px rgba(30,27,75,.05)}
+.notes table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:14px;box-shadow:0 4px 14px rgba(30,27,75,.05)}
 .notes td,.notes th{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .notes th{background:#eef2ff}
 .notes ul{padding-left:20px}.notes li{margin:4px 0}
 .star{background:linear-gradient(135deg,#eef2ff,#f5f3ff);border-left:4px solid var(--violet);padding:14px;border-radius:12px;font-weight:600}
-.task{background:#fff;border:2px dashed #c7d2fe;padding:14px;border-radius:14px}
+.task{background:var(--card);border:2px dashed #c7d2fe;padding:14px;border-radius:14px}
 .nav{display:grid;gap:10px;margin:28px 0 40px}
+
+/* ===== ТҮНГІ НЕОН ===== */
+.t-night{--bg:#0b1026;--card:#151b3d;--ink:#eef2ff;--muted:#94a3c8;--line:#26305e}
+.t-night body{background:var(--bg)}
+.t-night .hero{background:radial-gradient(circle at 20% 20%,#fff 0 1px,transparent 1.5px) 0 0/60px 60px,radial-gradient(circle at 70% 60%,#fff 0 1px,transparent 1.5px) 0 0/90px 90px,linear-gradient(160deg,#1e1b4b,#0b1026 70%)}
+.t-night .t1{font-family:"Montserrat Alternates",sans-serif;font-weight:800;font-size:32px}
+.t-night .t2{font:400 46px/1.3 Pacifico,cursive;color:#fdf4ff;transform:rotate(-5deg);text-shadow:0 0 6px #f0abfc,0 0 16px #d946ef,0 0 34px #a21caf}
+.t-night .t2:after{display:none}
+.t-night .hero h1{margin-bottom:22px}
+.t-night h2{font-family:"Montserrat Alternates",sans-serif!important}
+.t-night .stat,.t-night .prog,.t-night .g{box-shadow:0 0 0 1px #26305e}
+.t-night .bar{background:#26305e}
+.t-night .mapbox{background:radial-gradient(circle,#c7d2fe 0 1px,transparent 1.5px) 0 0/46px 46px,radial-gradient(circle at 80% 20%,#3b0764 0,transparent 45%),radial-gradient(circle at 10% 75%,#083344 0,transparent 45%),#0d1333}
+.t-night .lab{background:rgba(21,27,61,.9);color:#eef2ff;box-shadow:0 0 0 1px #3b4380}
+.t-night .lab.lock{color:#7c86b8}
+.t-night .pin .c{border-color:#0d1333;box-shadow:0 0 14px #a78bfa,0 0 30px rgba(167,139,250,.5)}
+.t-night .pin.lock .c{background:#26305e;box-shadow:none}
+.t-night .pin.done .c{box-shadow:0 0 14px #34d399}
+.t-night .sign{background:#0b1026;color:#f0abfc;outline-color:#d946ef;border-color:#0b1026;box-shadow:0 0 14px #d946ef}
+.t-night .endpt{color:#eef2ff}
+.t-night .price{background:linear-gradient(135deg,#7c3aed,#db2777)}
+/* ===== ҚАЗЫНА КАРТАСЫ ===== */
+.t-treasure{--bg:#f6ecd2;--card:#fffaf0;--ink:#3b2412;--muted:#8a6a4a;--line:#e5d3ad;--blue:#9a3412;--violet:#7c2d12}
+.t-treasure body{background:var(--bg)}
+.t-treasure .grad{background:linear-gradient(135deg,#b45309,#7c2d12)}
+.t-treasure .gtext{background:linear-gradient(135deg,#b45309,#7c2d12);-webkit-background-clip:text;background-clip:text}
+.t-treasure .hero{background:radial-gradient(circle at 30% 0,#a16207,transparent 60%),linear-gradient(160deg,#78350f,#3b1d08)}
+.t-treasure .t1{font:400 40px/1.1 Lobster,cursive;color:#fef3c7}
+.t-treasure .t2{font:400 44px/1.2 "Bad Script",cursive;color:#fbbf24;transform:rotate(-3deg)}
+.t-treasure .t2:after{border-bottom-color:#fbbf24}
+.t-treasure h2{font-family:Lobster,cursive!important;font-weight:400!important;font-size:28px!important}
+.t-treasure .mapbox{border:3px solid #c2a477;background:radial-gradient(ellipse at center,transparent 55%,rgba(120,72,20,.28)),radial-gradient(circle at 80% 35%,#b8d8d0 0 55px,transparent 56px),radial-gradient(circle at 15% 72%,#b8d8d0 0 65px,transparent 66px),#f3e2b8}
+.t-treasure .lab{font-family:"Bad Script",cursive;font-size:15px;font-weight:700;background:rgba(255,250,235,.92);box-shadow:0 0 0 1px #d6bc8a}
+.t-treasure .lab small{font-family:Lobster,cursive;font-weight:400;font-size:13px;text-transform:none;letter-spacing:0}
+.t-treasure .pin .c{border-color:#f3e2b8;font-family:Lobster,cursive;font-weight:400;font-size:20px}
+.t-treasure .pin.lock .c{background:#d6bc8a}
+.t-treasure .pin.done .c{background:#15803d}
+.t-treasure .sign{background:#7c4a1e;outline-color:#5b3412;border-color:#a16207;font:400 15px Lobster,cursive;border-radius:4px;transform:translate(-50%,-50%) rotate(-2deg)}
+.t-treasure .endpt{font-family:Lobster,cursive;font-weight:400;font-size:17px;color:#7c2d12}
+.t-treasure .stat b{font-family:Lobster,cursive;font-weight:400;font-size:26px}
+/* ===== МЕТРО СХЕМАСЫ ===== */
+.t-metro{--bg:#f3f4f6;--card:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--blue:#111827;--violet:#e11d48}
+.t-metro body{background:var(--bg)}
+.t-metro .grad{background:#e11d48}
+.t-metro .gtext{background:none;color:#e11d48}
+.t-metro .hero{background:#111827;border-radius:0 0 24px 24px}
+.t-metro .t1{font:700 40px/1.05 Oswald,sans-serif;text-transform:uppercase;letter-spacing:1px}
+.t-metro .t2{font:500 28px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:2px;color:#fff;background:#e11d48;padding:10px 16px 10px 52px;border-radius:12px;transform:none;margin-top:12px}
+.t-metro .t2:before{content:"М";position:absolute;left:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#fff;color:#e11d48;display:grid;place-items:center;font-size:18px;font-weight:700}
+.t-metro .t2:after{display:none}
+.t-metro h2{font-family:Oswald,sans-serif!important;text-transform:uppercase;font-size:24px!important}
+.t-metro .stat b{font-family:Oswald,sans-serif}
+.t-metro .mapbox{background:#fff;border:1px solid #e5e7eb}
+.t-metro .lab{box-shadow:none;background:transparent;padding:4px 6px;font-size:14px;font-weight:700}
+.t-metro .lab small{color:#9ca3af}
+.t-metro .lab.lock{background:transparent;color:#9ca3af}
+.t-metro .pin .c{width:30px;height:30px;background:#fff!important;color:#111827;border:6px solid var(--mc);box-shadow:none;font:700 12px Oswald,sans-serif}
+.t-metro .pin.done .c{background:var(--mc)!important;color:#fff}
+.t-metro .pin.lock .c{color:#9ca3af}
+.t-metro .sign{background:var(--mc);outline:none;border:0;border-radius:99px;font:500 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:6px 14px 6px 6px;box-shadow:none}
+.t-metro .sign i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--mc);font-style:normal;margin-right:8px;font-weight:700}
+.t-metro .endpt{font-family:Oswald,sans-serif;text-transform:uppercase}
+.t-metro .price{background:#111827}
+.t-metro .price .btn{background:#e11d48;color:#fff}
+.t-metro .ava{border-radius:12px}
 </style>
 </head>
 <body>
@@ -120,7 +186,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
     </div>
 
     <h2>🗺️ Жол картасы</h2>
-    <p class="sub">Әр аялдама — бір сабақ. 🚗 көлігіңіз қазір қай жерде тұрғаныңызды көрсетеді.</p>
+    <p class="sub">Әр аялдама — бір сабақ. <span id="carI">🚗</span> белгісі сіздің қазір қай жерде тұрғаныңызды көрсетеді.</p>
     <div class="mapbox" id="road"></div>
 
     <h2>📚 Гайдтар</h2>
@@ -214,18 +280,44 @@ function renderHome(){
   for(let i=1;i<all.length;i++){const p=all[i-1],q=all[i],k=(q.y-p.y)*.6;d+=` C${p.x},${p.y+k} ${q.x},${q.y-k} ${q.x},${q.y}`}
   const next=flat.find(x=>!s.includes(x.n));
   const deco=["🌳","🏡","🌲","⛰️","🌻","🏢","🌴","⛺","🌳","🏪","🌲","🌼","🏡","🌳","⛰️","🌲","🌻"];
-  let h=`<svg width="${W}" height="${H}"><path d="${d}" fill="none" stroke="#475569" stroke-width="26" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#64748b" stroke-width="20" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="10 10"/></svg>`;
-  h+=`<div class="endpt" style="left:${W*.5}px;top:24px"><b>🚩</b></div><div class="endpt" style="left:${W*.5+62}px;top:42px">СТАРТ</div>`;
+  const T=(new URLSearchParams(location.search).get("t")||"map");
+  const CAR={map:'🚗',night:'🚀',treasure:'🏴‍☠️',metro:'🚇'}[T]||'🚗';
+  document.getElementById('carI').textContent=CAR;
+  const MC=["#e11d48","#2563eb","#16a34a","#f59e0b","#7c3aed","#0891b2"];
+  const D={map:deco,night:["🌙","⭐","🏙️","✨","🌃","🪐","⭐","🌌","✨","🏙️","🌙","⭐","🛸","✨","🌃","⭐","🌙"],
+           treasure:["🌴","⛰️","🦜","🏝️","🗿","🐚","🌊","🌴","🦀","⛵","🌋","🐙","🌴","🗿","⛰️","🦜","🏝️"],metro:[]}[T]||deco;
+  const ST={map:["🚩","СТАРТ"],night:["🚀","СТАРТ"],treasure:["⛵","Сапар басталды!"],metro:["🚇","Старт"]}[T]||["🚩","СТАРТ"];
+  const FN={map:["🏆","Мәре: алғашқы клиент!"],night:["🌟","Мәре: алғашқы клиент!"],treasure:["💰","Қазына — алғашқы клиент!"],metro:["🏆","Соңғы бекет: алғашқы клиент"]}[T]||["🏆","Мәре"];
+  let svg="";
+  if(T==="night"){
+    svg=`<defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="5"/></filter></defs>
+    <path d="${d}" fill="none" stroke="#1a2052" stroke-width="26" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="url(#ng)" stroke-width="8" stroke-linecap="round" filter="url(#gl)"/>
+    <path d="${d}" fill="none" stroke="url(#ng)" stroke-width="3" stroke-linecap="round"/>`;
+  } else if(T==="treasure"){
+    svg=`<path d="${d}" fill="none" stroke="#c9a46a" stroke-width="14" stroke-linecap="round" opacity=".35"/>
+    <path d="${d}" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13"/>
+    <text x="${W-46}" y="${H*.42}" font-size="44" opacity=".8">🧭</text>`;
+  } else if(T==="metro"){
+    for(let i=1;i<all.length;i++){const p=all[i-1],q=all[i],my=(p.y+q.y)/2,c=MC[(pts[Math.min(i-1,pts.length-1)]||pts[0]).mi];
+      const r=18,dir=q.x>p.x?1:(q.x<p.x?-1:0);
+      const seg=dir===0?`M${p.x},${p.y} L${q.x},${q.y}`:`M${p.x},${p.y} L${p.x},${my-r} Q${p.x},${my} ${p.x+dir*r},${my} L${q.x-dir*r},${my} Q${q.x},${my} ${q.x},${my+r} L${q.x},${q.y}`;
+      svg+=`<path d="${seg}" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`}
+  } else {
+    svg=`<path d="${d}" fill="none" stroke="#475569" stroke-width="26" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#64748b" stroke-width="20" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="10 10"/>`;
+  }
+  let h=`<svg width="${W}" height="${H}">${svg}</svg>`;
+  h+=`<div class="endpt" style="left:${W*.5}px;top:24px"><b>${ST[0]}</b></div><div class="endpt" style="left:${W*.5+26}px;top:42px;transform:translateY(-50%);text-align:left;white-space:nowrap">${ST[1]}</div>`;
   pts.forEach((p,i)=>{
     const done=s.includes(p.n), open=!!L[p.n], cls=done?'done':(open?'':'lock'), left=i%2===0;
-    if(i===0||flat[i-1].mi!==p.mi) h+=`<div class="sign" style="left:${W*.5}px;top:${p.y-STEP/2-SIGN/2+ (i===0?-6:0)}px">${p.mi+1}-модуль · ${M[p.mi].t}</div>`;
-    h+=`<a class="pin ${cls}" href="#s${p.n}" style="left:${p.x}px;top:${p.y}px"><div class="c ${cls?'':'grad'}">${done?'✓':(open?p.n:'🔒')}</div></a>`;
+    if(i===0||flat[i-1].mi!==p.mi) h+=`<div class="sign" style="--mc:${MC[p.mi]};left:${W*.5}px;top:${p.y-STEP/2-SIGN/2+ (i===0?-6:0)}px">${T==="metro"?`<i>${p.mi+1}</i>${M[p.mi].t}`:`${p.mi+1}-модуль · ${M[p.mi].t}`}</div>`;
+    h+=`<a class="pin ${cls}" href="#s${p.n}" style="--mc:${MC[p.mi]};left:${p.x}px;top:${p.y}px"><div class="c ${cls?'':'grad'}">${done?'✓':(open?p.n:'🔒')}</div></a>`;
     const lw=W*.6-40;
-    h+=`<a class="lab ${open||done?'':'lock'}" href="#s${p.n}" style="top:${p.y}px;width:${lw}px;${left?`left:${p.x+32}px`:`right:${W-p.x+32}px`}"><small class="gtext">${p.n}-аялдама${next&&next.n===p.n?' · 🚗 сіз осындасыз':''}</small>${p.t}</a>`;
-    if(i<pts.length-1) h+=`<div class="deco" style="left:${left?W*.08:W*.92}px;top:${p.y+STEP/2+8}px">${deco[i]}</div>`;
-    if(next&&next.n===p.n) h+=`<div class="car" style="left:${left?p.x-36:p.x+36}px;top:${p.y+18}px">🚗</div>`;
+    h+=`<a class="lab ${open||done?'':'lock'}" href="#s${p.n}" style="top:${p.y}px;width:${lw}px;${left?`left:${p.x+32}px`:`right:${W-p.x+32}px`}"><small class="gtext">${p.n}-аялдама${next&&next.n===p.n?' · '+CAR+' сіз осындасыз':''}</small>${p.t}</a>`;
+    if(i<pts.length-1) h+=`<div class="deco" style="left:${left?W*.08:W*.92}px;top:${p.y+STEP/2+8}px">${D[i]||""}</div>`;
+    if(next&&next.n===p.n) h+=`<div class="car" style="left:${left?p.x-36:p.x+36}px;top:${p.y+18}px">${CAR}</div>`;
   });
-  h+=`<div class="endpt" style="left:${W*.5}px;top:${H-56}px"><b>🏆</b>Мәре: алғашқы клиент!</div>`;
+  h+=`<div class="endpt" style="left:${W*.5}px;top:${H-56}px"><b>${FN[0]}</b>${FN[1]}</div>`;
   box.innerHTML=h;
   const pc=Math.round(s.length/flat.length*100);
   document.getElementById("progBar").style.width=pc+"%";
