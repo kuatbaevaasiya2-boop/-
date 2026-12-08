@@ -54,7 +54,7 @@ if os.path.exists(vj):
         m=re.search(r'(?:youtu\.be/|v=|shorts/|embed/|live/)([\w-]{11})',v)
         if m and int(k) in L: L[int(k)]['youtube']=m.group(1)
 G=[]
-for f in sorted(glob.glob(os.path.join(ROOT,'Курс','Гайдтар','*.md'))):
+for f in sorted(glob.glob(os.path.join(ROOT,'Курс','Гайдтар','*.md')),key=lambda f:int(re.match(r'(\d+)-',os.path.basename(f)).group(1))):
     s=open(f,encoding='utf-8').read(); t=s.split('\n',1)[0].lstrip('# ').strip()
     G.append({'t':t,'html':md(s.split('\n',1)[1])})
 p=os.path.join(ROOT,'Сайт','index.html'); h=open(p,encoding='utf-8').read()
