@@ -158,6 +158,35 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
 .t-metro .price{background:#111827}
 .t-metro .price .btn{background:#e11d48;color:#fff}
 .t-metro .ava{border-radius:12px}
+
+/* ===== ӘЛЕМДІК САЯХАТ ===== */
+.t-travel{--bg:#f0f7ff;--card:#fff;--ink:#0c1f3f;--muted:#5b6b85;--line:#dbe7f5;--blue:#0369a1;--violet:#f43f5e}
+.t-travel body{background:var(--bg)}
+.t-travel .grad{background:linear-gradient(135deg,#0ea5e9,#f43f5e)}
+.t-travel .gtext{background:linear-gradient(135deg,#0284c7,#f43f5e);-webkit-background-clip:text;background-clip:text}
+.t-travel .hero{background:radial-gradient(circle at 92% 6%,#fde68a 0 26px,rgba(253,230,138,.3) 27px 46px,transparent 47px),linear-gradient(180deg,#0c4a6e,#0369a1 55%,#f97316 140%)}
+.t-travel .t1{font-family:"Montserrat Alternates",sans-serif;font-weight:800;font-size:31px}
+.t-travel .t2{white-space:nowrap;font:400 42px/1.25 Pacifico,cursive;color:#fde68a;transform:rotate(-6deg);text-shadow:3px 3px 0 #f43f5e}
+.t-travel .t2:after{display:none}
+.t-travel .hero h1{margin-bottom:20px}
+.t-travel h2{font-family:"Montserrat Alternates",sans-serif!important}
+.t-travel .tag{background:#fff;color:#0c4a6e}
+.t-travel .tag:before{content:"✈ WORLD TOUR · "}
+.t-travel .mapbox{background:radial-gradient(circle,rgba(3,105,161,.13) 0 1.6px,transparent 2px) 0 0/16px 16px,linear-gradient(180deg,#bae6fd,#e0f2fe 40%,#fff1e6 100%)}
+.t-travel .pin .c{width:56px;height:56px;background:#fff!important;font-size:30px;border:4px solid #fff;box-shadow:0 0 0 3px #0ea5e9,0 8px 18px rgba(3,105,161,.3)}
+.t-travel .pin.lock .c{filter:grayscale(1);opacity:.75;box-shadow:0 0 0 3px #cbd5e1}
+.t-travel .pin.done .c{box-shadow:0 0 0 3px #10b981,0 8px 18px rgba(16,185,129,.3)}
+.t-travel .pin .bd{position:absolute;right:-6px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.t-travel .pin.done .bd{background:#10b981;color:#fff;font-weight:800}
+.t-travel .lab{border-radius:12px;border-left:5px solid #f43f5e;box-shadow:0 6px 16px rgba(3,105,161,.12)}
+.t-travel .lab small{font-size:11px;letter-spacing:1px}
+.t-travel .lab.lock{border-left-color:#cbd5e1}
+.t-travel .sign{background:#fff;color:#0c1f3f;outline:none;border:0;border-radius:10px;padding:0;display:flex;overflow:hidden;font:700 12px "Montserrat Alternates",sans-serif;box-shadow:0 6px 16px rgba(3,105,161,.2)}
+.t-travel .sign i{font-style:normal;background:#f43f5e;color:#fff;padding:8px 10px;border-right:2px dashed #fff}
+.t-travel .sign b{padding:8px 12px}
+.t-travel .car{font-size:34px;transform:translate(-50%,-120%) rotate(35deg)}
+.t-travel .endpt{font-family:"Montserrat Alternates",sans-serif;color:#0c1f3f}
+.t-travel .price{background:linear-gradient(135deg,#0369a1,#f43f5e)}
 </style>
 </head>
 <body>
@@ -281,19 +310,23 @@ function renderHome(){
   const next=flat.find(x=>!s.includes(x.n));
   const deco=["🌳","🏡","🌲","⛰️","🌻","🏢","🌴","⛺","🌳","🏪","🌲","🌼","🏡","🌳","⛰️","🌲","🌻"];
   const T=(new URLSearchParams(location.search).get("t")||"map");
-  const CAR={map:'🚗',night:'🚀',treasure:'🏴‍☠️',metro:'🚇'}[T]||'🚗';
+  const CAR={travel:'✈️',map:'🚗',night:'🚀',treasure:'🏴‍☠️',metro:'🚇'}[T]||'🚗';
   document.getElementById('carI').textContent=CAR;
+  const CITY=[["🇹🇷","Стамбул","🕌"],["🇫🇷","Париж","🗼"],["🇬🇧","Лондон","💂"],["🇮🇹","Рим","🍕"],["🇪🇸","Барселона","💃"],["🇳🇱","Амстердам","🌷"],["🇨🇿","Прага","🏰"],["🇪🇬","Каир","🐪"],["🇦🇪","Дубай","🏙️"],["🇮🇳","Дели","🐘"],["🇹🇭","Бангкок","🛕"],["🇮🇩","Бали","🌺"],["🇰🇷","Сеул","🎤"],["🇯🇵","Токио","🗻"],["🇦🇺","Сидней","🦘"],["🇺🇸","Нью-Йорк","🗽"],["🇧🇷","Рио","🎉"]];
   const MC=["#e11d48","#2563eb","#16a34a","#f59e0b","#7c3aed","#0891b2"];
   const D={map:deco,night:["🌙","⭐","🏙️","✨","🌃","🪐","⭐","🌌","✨","🏙️","🌙","⭐","🛸","✨","🌃","⭐","🌙"],
-           treasure:["🌴","⛰️","🦜","🏝️","🗿","🐚","🌊","🌴","🦀","⛵","🌋","🐙","🌴","🗿","⛰️","🦜","🏝️"],metro:[]}[T]||deco;
-  const ST={map:["🚩","СТАРТ"],night:["🚀","СТАРТ"],treasure:["⛵","Сапар басталды!"],metro:["🚇","Старт"]}[T]||["🚩","СТАРТ"];
-  const FN={map:["🏆","Мәре: алғашқы клиент!"],night:["🌟","Мәре: алғашқы клиент!"],treasure:["💰","Қазына — алғашқы клиент!"],metro:["🏆","Соңғы бекет: алғашқы клиент"]}[T]||["🏆","Мәре"];
+           travel:["☁️","🛫","☁️","🧳","☁️","📸","☁️","🗺️","☁️","🎒","☁️","🌍","☁️","🧳","☁️","📸","☁️"],treasure:["🌴","⛰️","🦜","🏝️","🗿","🐚","🌊","🌴","🦀","⛵","🌋","🐙","🌴","🗿","⛰️","🦜","🏝️"],metro:[]}[T]||deco;
+  const ST={map:["🚩","СТАРТ"],night:["🚀","СТАРТ"],travel:["🇰🇿","Ұшу: Алматы"],treasure:["⛵","Сапар басталды!"],metro:["🚇","Старт"]}[T]||["🚩","СТАРТ"];
+  const FN={map:["🏆","Мәре: алғашқы клиент!"],night:["🌟","Мәре: алғашқы клиент!"],travel:["🏝️","Мальдив: алғашқы клиент!"],treasure:["💰","Қазына — алғашқы клиент!"],metro:["🏆","Соңғы бекет: алғашқы клиент"]}[T]||["🏆","Мәре"];
   let svg="";
   if(T==="night"){
     svg=`<defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="5"/></filter></defs>
     <path d="${d}" fill="none" stroke="#1a2052" stroke-width="26" stroke-linecap="round"/>
     <path d="${d}" fill="none" stroke="url(#ng)" stroke-width="8" stroke-linecap="round" filter="url(#gl)"/>
     <path d="${d}" fill="none" stroke="url(#ng)" stroke-width="3" stroke-linecap="round"/>`;
+  } else if(T==="travel"){
+    svg=`<path d="${d}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+    <path d="${d}" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 9"/>`;
   } else if(T==="treasure"){
     svg=`<path d="${d}" fill="none" stroke="#c9a46a" stroke-width="14" stroke-linecap="round" opacity=".35"/>
     <path d="${d}" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13"/>
@@ -310,10 +343,10 @@ function renderHome(){
   h+=`<div class="endpt" style="left:${W*.5}px;top:24px"><b>${ST[0]}</b></div><div class="endpt" style="left:${W*.5+26}px;top:42px;transform:translateY(-50%);text-align:left;white-space:nowrap">${ST[1]}</div>`;
   pts.forEach((p,i)=>{
     const done=s.includes(p.n), open=!!L[p.n], cls=done?'done':(open?'':'lock'), left=i%2===0;
-    if(i===0||flat[i-1].mi!==p.mi) h+=`<div class="sign" style="--mc:${MC[p.mi]};left:${W*.5}px;top:${p.y-STEP/2-SIGN/2+ (i===0?-6:0)}px">${T==="metro"?`<i>${p.mi+1}</i>${M[p.mi].t}`:`${p.mi+1}-модуль · ${M[p.mi].t}`}</div>`;
-    h+=`<a class="pin ${cls}" href="#s${p.n}" style="--mc:${MC[p.mi]};left:${p.x}px;top:${p.y}px"><div class="c ${cls?'':'grad'}">${done?'✓':(open?p.n:'🔒')}</div></a>`;
+    if(i===0||flat[i-1].mi!==p.mi) h+=`<div class="sign" style="--mc:${MC[p.mi]};left:${W*.5}px;top:${p.y-STEP/2-SIGN/2+ (i===0?-6:0)}px">${T==="travel"?`<i>✈ ${p.mi+1}-РЕЙС</i><b>${M[p.mi].t}</b>`:T==="metro"?`<i>${p.mi+1}</i>${M[p.mi].t}`:`${p.mi+1}-модуль · ${M[p.mi].t}`}</div>`;
+    h+=`<a class="pin ${cls}" href="#s${p.n}" style="--mc:${MC[p.mi]};left:${p.x}px;top:${p.y}px">${T==="travel"?`<div class="c">${CITY[i][2]}</div><div class="bd">${done?'✓':(open?CITY[i][0]:'🔒')}</div>`:`<div class="c ${cls?'':'grad'}">${done?'✓':(open?p.n:'🔒')}</div>`}</a>`;
     const lw=W*.6-40;
-    h+=`<a class="lab ${open||done?'':'lock'}" href="#s${p.n}" style="top:${p.y}px;width:${lw}px;${left?`left:${p.x+32}px`:`right:${W-p.x+32}px`}"><small class="gtext">${p.n}-аялдама${next&&next.n===p.n?' · '+CAR+' сіз осындасыз':''}</small>${p.t}</a>`;
+    h+=`<a class="lab ${open||done?'':'lock'}" href="#s${p.n}" style="top:${p.y}px;width:${lw}px;${left?`left:${p.x+32}px`:`right:${W-p.x+32}px`}"><small>${T==="travel"?CITY[i][0]+' ':''}<span class="gtext">${T==="travel"?CITY[i][1].toUpperCase()+' · '+p.n:p.n+'-аялдама'}</span>${next&&next.n===p.n?' · '+CAR+' <span class="gtext">сіз осындасыз</span>':''}</small>${p.t}</a>`;
     if(i<pts.length-1) h+=`<div class="deco" style="left:${left?W*.08:W*.92}px;top:${p.y+STEP/2+8}px">${D[i]||""}</div>`;
     if(next&&next.n===p.n) h+=`<div class="car" style="left:${left?p.x-36:p.x+36}px;top:${p.y+18}px">${CAR}</div>`;
   });
