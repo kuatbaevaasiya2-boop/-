@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Таргетологтың жол картасы</title>
 <meta name="theme-color" content="#4f46e5">
-<script>document.documentElement.className="t-"+(new URLSearchParams(location.search).get("t")||"treasure")</script>
+<script>function getT(){return new URLSearchParams(location.search).get("t")||(localStorage.getItem("mode")==="night"?"lux":"old")}document.documentElement.className="t-"+getT()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Caveat:wght@700&family=Pacifico&family=Montserrat+Alternates:wght@800&family=Lobster&family=Bad+Script&family=Oswald:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Forum&display=swap" rel="stylesheet">
 <style>
@@ -341,9 +341,25 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
 .t-travel .endpt{font-family:"Montserrat Alternates",sans-serif;color:#0c1f3f}
 .t-travel .price{background:linear-gradient(135deg,#0369a1,#f43f5e)}
 .t-treasure .pin .c,.t-lux .pin .c,.t-pastel .pin .c,.t-old .pin .c{display:flex!important;align-items:center;justify-content:center}
+#mode{position:fixed;top:12px;right:12px;z-index:8;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.85);backdrop-filter:blur(8px);font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+.t-lux #mode{background:rgba(18,48,47,.85);border-color:rgba(212,175,55,.6)}
+#lesson .top .wrap{padding-right:64px}
+.notes th{background:var(--line)!important;color:var(--ink)}
+.star{background:var(--card)!important;color:var(--ink)}
+.task{border-color:var(--line)!important}
+.t-old .video{background:linear-gradient(160deg,#78350f,#3b1d08)}
+.t-lux .video{background:linear-gradient(160deg,#173f3d,#0a191c);box-shadow:0 0 0 1px rgba(212,175,55,.35)}
+.t-old .lt{font:400 28px/1.2 Lobster,cursive}
+.t-old .notes h3{font:400 22px Lobster,cursive}
+.t-lux .lt{font:italic 600 32px/1.15 "Cormorant Garamond",serif;color:#f3ead6}
+.t-lux .notes h3{font:italic 600 24px "Cormorant Garamond",serif;color:#e9c96a}
+.t-lux .star{border-left-color:#d4af37}
+.t-lux .back{color:#e9c96a}
+.t-old .back{color:#9a3412}
 </style>
 </head>
 <body>
+<button id="mode" onclick="toggleMode()" aria-label="Күндізгі / түнгі режим"></button>
 
 <!-- ============ БАСТЫ БЕТ ============ -->
 <div id="home">
@@ -452,7 +468,7 @@ const ok=()=>localStorage.getItem("pw")===PASSWORD;
 let want=null;
 
 function renderHome(){
-  const T=(new URLSearchParams(location.search).get("t")||"treasure");
+  const T=getT();
   const TL=["treasure","lux","pastel","old"].includes(T);
   const s=seen(), box=document.getElementById("road");
   const W=box.clientWidth||360, STEP=118, TOP=175, SIGN=46;
@@ -549,6 +565,9 @@ function route(){
     renderLesson(n);scrollTo(0,0);
   } else {document.getElementById("lesson").classList.add("hidden");document.getElementById("home").classList.remove("hidden");renderHome()}
 }
+function setModeIcon(){document.getElementById("mode").textContent=getT()==="lux"?"☀️":"🌙"}
+function toggleMode(){localStorage.setItem("mode",getT()==="lux"?"day":"night");if(location.search.includes("t="))history.replaceState(null,"",location.pathname+location.hash);document.documentElement.className="t-"+getT();setModeIcon();route()}
+setModeIcon();
 addEventListener("hashchange",route);route();
 </script>
 </body>
