@@ -567,6 +567,13 @@ class Renderer:
     def background(self, t):
         import cv2
         np = self.np
+        if not hasattr(self, "bgl"):
+            import bgmedia
+            self.bgl = bgmedia.BgLayer(self.plan, self.tl, W, H)
+        if self.bgl.active():
+            ph = self.bgl.frame(t)
+            if ph is not None:
+                return np.clip(ph + self.grain * 1.6, 0, 255).astype(np.uint8)
         img = self.grad.copy()
         acc = np.array(self.acc[::-1], np.float32)
         for k, (ax, ay, sp, r, a) in enumerate(((0.32, 0.30, 0.11, 120, 0.30), (0.70, 0.72, 0.08, 150, 0.22),
@@ -638,6 +645,8 @@ class Renderer:
             im = s.get("card", lambda: render_card(self.pt, s.sc.get("card") or s.sc["text"], acc))
             self.blend(fr, im, (W - im[1].shape[1]) / 2, 330 + dy, al)
             top_btn = 330 + im[1].shape[0] + 30
+            if s.sc.get("button") == "":  # батырмасыз шақыру: тек карточка
+                return fr
             bt = s.get("btn", lambda: render_button(self.pt, s.sc.get("button", "Подробнее"), acc))
             pk = M.ease((t - st - 0.5) / 0.3)
             pulse = 1 + 0.035 * np.sin((t - st) * 6.0)

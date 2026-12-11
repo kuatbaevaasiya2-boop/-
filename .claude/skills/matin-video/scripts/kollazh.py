@@ -323,17 +323,48 @@ def icon(name, s=150):
 def card(ic, title, sub=None, seed=5, w=300, h=300, color=(222, 217, 205)):
     pp, pad = paper(w, h, color, seed, amp=3, grain=4)
     d = ImageDraw.Draw(pp)
-    isz = int(h * 0.46)
-    pp.alpha_composite(icon(ic, isz), (pad + (w - isz) // 2, pad + int(h * 0.08)))
-    f = oswald(int(h * 0.15))
+    if ic:
+        isz = int(h * 0.46)
+        pp.alpha_composite(icon(ic, isz), (pad + (w - isz) // 2, pad + int(h * 0.08)))
+        f = oswald(int(h * 0.15))
+        ty = 0.66
+    else:  # иконкасыз: үлкен мәтін/сан
+        f = oswald(int(h * 0.36))
+        ty = 0.45
     while f.getlength(title) > w - 30:
         f = oswald(f.size - 3)
-    d.text((pad + w / 2, pad + h * 0.66), title, font=f, fill=INK + (255,), anchor="mm")
+    d.text((pad + w / 2, pad + h * ty), title, font=f, fill=INK + (255,), anchor="mm")
     if sub:
         fs = font("Rubik", int(h * 0.075), 700)
         while fs.getlength(sub.upper()) > w - 30:
             fs = font("Rubik", fs.size - 2, 700)
         d.text((pad + w / 2, pad + h * 0.82), sub.upper(), font=fs, fill=(60, 56, 52, 255), anchor="mm")
+    return rotate(pp, random.Random(seed).uniform(-3, 3))
+
+
+def photo_print(src, w, h, cap=None, seed=11, fx=0.5, fy=0.45):
+    """Архив фотосы: ақ шеті бар, сепия реңкті, скотчпен жабыстырылған."""
+    im = Image.open(src).convert("RGB")
+    iw, ih = im.size
+    k = max(w / iw, h / ih)
+    im = im.resize((int(iw * k + 1), int(ih * k + 1)), Image.LANCZOS)
+    x0 = int(min(max(fx * im.width - w / 2, 0), im.width - w))
+    y0 = int(min(max(fy * im.height - h / 2, 0), im.height - h))
+    im = im.crop((x0, y0, x0 + w, y0 + h))
+    g = np.asarray(im.convert("L"), np.float32)[:, :, None] / 255.0
+    sep = np.array([112, 66, 20], np.float32) * (1 - g) + np.array([250, 238, 214], np.float32) * g
+    im = Image.fromarray(np.clip(sep * 0.92 + np.asarray(im, np.float32) * 0.08, 0, 255).astype(np.uint8))
+    bh = 110 if cap else 34
+    pp, pad = paper(w + 68, h + 34 + bh, (243, 240, 232), seed, amp=2.5, grain=3)
+    pp.paste(im, (pad + 34, pad + 34))
+    if cap:
+        f = hand(64)
+        while f.getlength(cap) > w and f.size > 30:
+            f = hand(f.size - 4)
+        ImageDraw.Draw(pp).text((pad + 34 + w / 2, pad + 34 + h + bh / 2 + 4), cap, font=f, fill=INK + (255,), anchor="mm")
+    tape = Image.new("RGBA", (220, 64), (236, 226, 190, 190))
+    pp.alpha_composite(rotate(tape, -8).resize((220, 64)), (pad + 30, pad - 20 if pad > 20 else 0))
+    pp.alpha_composite(rotate(tape, 7).resize((220, 64)), (pp.width - pad - 250, pad - 20 if pad > 20 else 0))
     return rotate(pp, random.Random(seed).uniform(-3, 3))
 
 
@@ -572,7 +603,7 @@ class KollazhRenderer:
                 d0 = st + 0.3 + i * 0.45
                 t0 = self.word_time(k, it["at"], d0) - 0.1 if it.get("at") else d0
                 times.append(t0)
-                c = self.C(("card", k, i), lambda it=it, i=i: card(it["icon"], it["t"], it.get("s"), 200 + k * 10 + i, cw, ch))
+                c = self.C(("card", k, i), lambda it=it, i=i: card(it.get("icon"), it["t"], it.get("s"), 200 + k * 10 + i, cw, ch))
                 p = back((t - t0) / 0.4)
                 if p > 0:
                     self.blend(fr, c, W / 2 + pos[i][0], cy + pos[i][1] + (1 - p) * 40, M.clamp(p * 3, 0, 1),
@@ -604,7 +635,7 @@ class KollazhRenderer:
                 ar = self.C(("forkar", k), lambda: self.curved_arrow())
                 self.blend(fr, ar, W / 2, cy - 160, M.clamp((pb - 0.5) * 3, 0, 1))
         elif typ == "stamp":
-            c = self.C(("sc", k), lambda: card(art.get("icon", "code"), art.get("t", "КОД"), art.get("s"), 400 + k, 420, 420))
+            c = self.C(("sc", k), lambda: card(art.get("icon"), art.get("t", "КОД"), art.get("s"), 400 + k, 420, 420))
             p = back((t - st - 0.2) / 0.4)
             self.blend(fr, c, W / 2, cy, M.clamp(p * 3, 0, 1), 0.8 + 0.2 * p)
             t1 = self.word_time(k, art.get("at", ""), st + 1.2) if art.get("at") else st + 1.2
@@ -612,6 +643,18 @@ class KollazhRenderer:
             if q > 0:
                 s = self.C(("stp", k), lambda: stamp(art.get("stamp", "КЕРЕК ЕМЕС")))
                 self.blend(fr, s, W / 2 + 10, cy + 170, M.clamp(q * 2, 0, 1), 1 + 0.8 * (1 - ease(q)))
+        elif typ == "photo":
+            c = self.C(("photo", k), lambda: photo_print(art["src"], art.get("w", 780), art.get("h", 620),
+                                                         art.get("cap"), 500 + k, art.get("fx", 0.5), art.get("fy", 0.45)))
+            p = back((t - st - 0.15) / 0.45)
+            drift = ease(M.clamp((t - st) / max(1.0, en - st), 0, 1))
+            self.blend(fr, c, W / 2, cy + 40 + (1 - p) * 50, M.clamp(p * 3, 0, 1), (0.85 + 0.15 * p) * (1 + 0.04 * drift))
+            if art.get("stamp"):
+                t1 = self.word_time(k, art.get("at", ""), st + 1.2) if art.get("at") else st + 1.2
+                q = (t - t1) / 0.22
+                if q > 0:
+                    s_ = self.C(("pstp", k), lambda: stamp(art["stamp"]))
+                    self.blend(fr, s_, W / 2 + 120, cy + 300, M.clamp(q * 2, 0, 1), 1 + 0.8 * (1 - ease(q)))
         elif typ == "button":
             p = back((t - st - 0.3) / 0.4)
             b = self.C(("btn", k), lambda: self.button(art.get("t", "Подробнее")))
