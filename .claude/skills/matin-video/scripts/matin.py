@@ -66,11 +66,15 @@ def tts_piper(text, out_wav, speaker=0, speed=1.0):
     return None  # сөз уақыты кейін есептеледі
 
 
-def tts_eleven(text, out_wav, voice_id, model="eleven_v3", speed=1.0):
-    key = os.environ.get("ELEVENLABS_API_KEY")
-    if not key:
-        M.die("ELEVENLABS_API_KEY жоқ — орта баптауына қосыңыз немесе piper қолданыңыз")
-    body = json.dumps({"text": text, "model_id": model}).encode()
+def tts_eleven(text, out_wav, voice_id, model="eleven_v3", speed=1.0, lang=None, settings=None):
+    # кілт ортада болмаса — бұлт проксиі өзі қосады (network secret)
+    key = os.environ.get("ELEVENLABS_API_KEY") or "proxy-injected"
+    pl = {"text": text, "model_id": model}
+    if lang:
+        pl["language_code"] = lang
+    if settings:
+        pl["voice_settings"] = settings
+    body = json.dumps(pl).encode()
     req = urllib.request.Request("https://api.elevenlabs.io/v1/text-to-speech/%s/with-timestamps" % voice_id,
                                  data=body, headers={"xi-api-key": key, "Content-Type": "application/json"})
     j = json.loads(urllib.request.urlopen(req, timeout=180).read())
@@ -218,7 +222,8 @@ def cmd_voice(a):
         wp = os.path.join(wd, "scene%02d.wav" % i)
         txt = strip_stars(sc.get("speak") or sc.get("tts") or sc["text"])  # speak/tts: дауысқа арналған оқылуы (Claude → Клод)
         if eng == "elevenlabs":
-            heard = tts_eleven(txt, wp, vc["voice_id"], vc.get("model", "eleven_v3"), vc.get("speed", 1.0))
+            heard = tts_eleven(txt, wp, vc["voice_id"], vc.get("model", "eleven_v3"), vc.get("speed", 1.0),
+                               plan.get("lang"), vc.get("settings"))
         else:
             heard = tts_piper(txt, wp, vc.get("speaker", 0), vc.get("speed", 1.0))
         dur, sr = wav_info(wp)
