@@ -654,7 +654,7 @@ class KollazhRenderer:
                 q = (t - t1) / 0.22
                 if q > 0:
                     s_ = self.C(("pstp", k), lambda: stamp(art["stamp"]))
-                    self.blend(fr, s_, W / 2 + 120, cy + 300, M.clamp(q * 2, 0, 1), 1 + 0.8 * (1 - ease(q)))
+                    self.blend(fr, s_, W / 2 + 170, cy + 150, M.clamp(q * 2, 0, 1), 1 + 0.8 * (1 - ease(q)))
         elif typ == "button":
             p = back((t - st - 0.3) / 0.4)
             b = self.C(("btn", k), lambda: self.button(art.get("t", "Подробнее")))
