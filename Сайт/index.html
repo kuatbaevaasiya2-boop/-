@@ -398,6 +398,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
 .h-b{fill:#c2410c}.h-h{fill:#d9b26a}
 .walker{position:absolute;z-index:3;pointer-events:none;animation:bobH 2.4s ease-in-out infinite}
 @keyframes bobH{50%{margin-top:-4px}}
+.walker.walking{animation:none}
 @media (prefers-reduced-motion:reduce){.walker{animation:none}}
 .t-lux .i-w{fill:#2f6f68;opacity:.7}.t-lux .i-s{fill:#c9a85a}.t-lux .i-l{stroke:#a8873f}.t-lux .i-p{fill:#7fc8a9}.t-lux .i-t{stroke:#e9c96a}.t-lux .i-f{fill:#d4af37}.t-lux .i-fp{stroke:#e9c96a}
 .t-lux .ir.cur .i-s{fill:#e9c96a;filter:drop-shadow(0 0 10px rgba(233,201,106,.8))}
@@ -504,11 +505,32 @@ function heroJump(){
   const h=document.getElementById("hero"); if(!h) return;
   const m=+h.dataset.m, raw=LS.getItem("heroM"), prev=raw===null?null:+raw; LS.setItem("heroM",String(m));
   if(prev===null||prev===m) return;
-  const P=window.__heroPos||[], f=P[prev], t=P[m];
-  if(!f||!t||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const dx=f[0]-t[0], dy=f[1]-t[1], up=Math.min(160,40+Math.abs(dy)*.25);
-  try{h.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}
-  h.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:`translate(${dx*.5}px,${dy*.5-up}px) rotate(-14deg)`,offset:.5},{transform:"translate(0,0) scale(1.1,.88)",offset:.88},{transform:"translate(0,0)"}],{duration:1500,delay:700,easing:"ease-in-out",fill:"backwards"});
+  const P=window.__heroPos||[], Q=window.__pinXY||[], t=P[m], rp=document.getElementById("roadP");
+  if(!t||!P[prev]||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const near=(x,y)=>{let best=0,bd=1e9;const L=rp.getTotalLength();for(let l=0;l<=L;l+=3){const q=rp.getPointAtLength(l),dd=(q.x-x)**2+(q.y-y)**2;if(dd<bd){bd=dd;best=l}}return best};
+  // walk step by step along the road for each module passed
+  const fr=[],add=(x,y,ex)=>fr.push(Object.assign({x,y},ex||{}));
+  add(P[prev][0],P[prev][1]);
+  for(let k=prev;k<m;k++){
+    const a=near(Q[k][0],Q[k][1]), b=near(Q[k+1][0],Q[k+1][1]);
+    const fa=rp.getPointAtLength(a+46), lb=b-46;
+    add(fa.x-20,fa.y-53,{hop:1});
+    let i=0;for(let l=a+46;l<=lb;l+=14,i++){const q=rp.getPointAtLength(l);add(q.x-20,q.y-53-(i%2?5:0))}
+    const z=rp.getPointAtLength(lb);add(z.x-20,z.y-53);
+    add(P[k+1][0],P[k+1][1],{hop:1});
+  }
+  let dist=0;for(let i=1;i<fr.length;i++)dist+=Math.hypot(fr[i].x-fr[i-1].x,fr[i].y-fr[i-1].y);
+  const dur=Math.max(2200,Math.min(9000,dist*5.5));
+  let acc=0,dir=1;const kf=fr.map((f,i)=>{if(i)acc+=Math.hypot(f.x-fr[i-1].x,f.y-fr[i-1].y);const nx=fr[i+1];if(nx&&Math.abs(nx.x-f.x)>1)dir=nx.x<f.x?-1:1;
+    return{transform:`translate(${f.x-t[0]}px,${f.y-t[1]}px) scaleX(${dir})`,offset:dist?acc/dist:i/(fr.length-1)}});
+  // hops: lift mid-frames at pins
+  for(let i=1;i<kf.length;i++)if(fr[i].hop){const o=(kf[i-1].offset+kf[i].offset)/2;const mx=(fr[i-1].x+fr[i].x)/2-t[0],my=(fr[i-1].y+fr[i].y)/2-t[1]-40;kf.splice(i,0,{transform:`translate(${mx}px,${my}px) rotate(${-10}deg)`,offset:o});fr.splice(i,0,{});i++}
+  kf[kf.length-1].transform="translate(0,0)";
+  const an=h.animate(kf,{duration:dur,delay:600,easing:"linear",fill:"backwards"});
+  h.classList.add("walking");
+  const follow=()=>{const r=h.getBoundingClientRect();window.scrollTo(0,scrollY+r.top+r.height/2-innerHeight/2);if(an.playState!=="finished")requestAnimationFrame(follow)};
+  requestAnimationFrame(follow);
+  an.finished.then(()=>{h.classList.remove("walking");h.animate([{transform:"translateY(0)"},{transform:"translateY(-18px) scale(1.05)"},{transform:"translateY(0) scale(1.08,.9)"},{transform:"none"}],{duration:600,easing:"ease-out"})}).catch(()=>{});
 }
 function toggleM(mi){let o=null;try{o=JSON.parse(LS.getItem("openM")||"null")}catch(e){}if(!Array.isArray(o))o=(window.__defOpen||[]).slice();o=o.includes(mi)?o.filter(x=>x!==mi):o.concat(mi);LS.setItem("openM",JSON.stringify(o));renderHome()}
 function renderHome(){
@@ -551,7 +573,7 @@ function renderHome(){
     const k=(q.y-sy)*.6;d+=` C${p.x},${sy+k} ${q.x},${q.y-k} ${q.x},${q.y}`}
   const PC={lux:["#d4af37",".10","#d4af37","2 9",2.6,"#d4af37"],old:["#c9a46a",".35","#b91c1c","1 13",4,"#7c4a1e"]}[T]||["#e2cfa6",".55","#9c6b3a","7 7",1.8,"#a8823f"];
   const rose=(cx,cy,r)=>`<g transform="translate(${cx},${cy})" stroke="${PC[5]}" fill="none" opacity="${T==="lux"?.35:.22}" stroke-width="1"><circle r="${r}"/><circle r="${r*.8}"/><path d="M0,-${r*1.15} L${r*.14},0 0,${r*1.15} -${r*.14},0Z M-${r*1.15},0 L0,${r*.14} ${r*1.15},0 0,-${r*.14}Z" fill="${PC[5]}" fill-opacity=".25"/></g>`;
-  let h=`<svg width="${W}" height="${H}">${rose(W*.86,Math.min(H*.33,H-140),40)}${rose(W*.13,H*.7,34)}<path d="${d}" fill="none" stroke="${PC[0]}" stroke-width="16" stroke-linecap="round" opacity="${PC[1]}"/><path d="${d}" fill="none" stroke="${PC[2]}" stroke-width="${PC[4]}" stroke-linecap="round" stroke-dasharray="${PC[3]}"/></svg>`;
+  let h=`<svg width="${W}" height="${H}">${rose(W*.86,Math.min(H*.33,H-140),40)}${rose(W*.13,H*.7,34)}<path d="${d}" fill="none" stroke="${PC[0]}" stroke-width="16" stroke-linecap="round" opacity="${PC[1]}"/><path id="roadP" d="${d}" fill="none" stroke="${PC[2]}" stroke-width="${PC[4]}" stroke-linecap="round" stroke-dasharray="${PC[3]}"/></svg>`;
   h+=`<div class="endpt" style="left:${W*.5}px;top:24px"><b><span style="display:inline-block;width:34px;height:34px;color:var(--gold,#a8823f)">${ico("ship")}</span></b></div><div class="endpt" style="left:${W*.5+26}px;top:42px;transform:translateY(-50%);text-align:left;white-space:nowrap">Сапар басталды</div>`;
   pts.forEach((p,i)=>{const {ls,dn}=st(p.mi),done=dn===ls.length,left=i%2===0;
     h+=`<a class="pin ${done?'done':''} ${nowM===p.mi?'now':''}" href="#" onclick="toggleM(${p.mi});return false" aria-label="${M[p.mi].t}" style="left:${p.x}px;top:${p.y}px"><div class="c" style="--ic:${MI[i][2]}">${ico(MI[i][0],T==="old"?1.6:1.35)}</div>${done?`<div class="bd">${ico('check',2.4)}</div>`:''}</a>`;
@@ -561,7 +583,7 @@ function renderHome(){
   h+=`<div class="endpt" style="left:${W*.5}px;top:${finY}px"><b>${ico("chest",1.2)}</b>Қазына — алғашқы клиент</div>`;
   const hm=nowM<0?6:nowM, hp=nowM<0?{x:W*.5,y:finY-30}:pts[nowM];
   h+=`<div class="walker" id="hero" data-m="${hm}" style="left:${hp.x-20}px;top:${hp.y-92}px">${HERO}</div>`;
-  window.__heroPos=[...pts.map(p=>[p.x-20,p.y-92]),[W*.5-20,finY-122]];
+  window.__heroPos=[...pts.map(p=>[p.x-20,p.y-92]),[W*.5-20,finY-122]];window.__pinXY=[...pts.map(p=>[p.x,p.y]),[W*.5,finY-40]];
   const cards=box.innerHTML;box.innerHTML=h+cards;
   pts.forEach(p=>{document.getElementById('mc'+p.mi).style.top=p.top+'px'});
   heroJump();
