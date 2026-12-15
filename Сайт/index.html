@@ -401,15 +401,34 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
 .trail{position:absolute;z-index:2;pointer-events:none}
 .trail.tp{opacity:0;animation:tpA 9s ease-out forwards}
 @keyframes tpA{0%{opacity:0}4%{opacity:.85}65%{opacity:.75}100%{opacity:0}}
-.trail.dust{border-radius:50%;background:radial-gradient(circle,rgba(222,196,150,.9),rgba(222,196,150,0) 70%);animation:dustA 1.5s ease-out forwards}
+.trail.dust{border-radius:50%;background:radial-gradient(circle,rgba(176,134,82,.85),rgba(196,160,110,.4) 45%,rgba(222,196,150,0) 70%);animation:dustA 1.5s ease-out forwards}
 @keyframes dustA{from{transform:scale(.5);opacity:.95}to{transform:scale(2.6) translateY(-6px);opacity:0}}
 .trail.rip{width:30px;height:11px;margin:-5px 0 0 -15px;border:2px solid rgba(95,179,199,.8);border-radius:50%;animation:ripA 1.7s ease-out forwards}
 @keyframes ripA{from{transform:scale(.3);opacity:1}to{transform:scale(1.8);opacity:0}}
 .trail.spl{width:5px;height:5px;border-radius:50%;background:#bfe9f2;animation:splA .9s ease-out forwards}
 @keyframes splA{0%{transform:translateY(0)}50%{transform:translateY(-14px)}100%{transform:translateY(0);opacity:0}}
-#drops{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
-#drops i{position:absolute;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 12%,rgba(210,240,250,.45) 30%,rgba(140,200,225,.18) 65%,rgba(255,255,255,.35) 100%);box-shadow:inset -2px -3px 5px rgba(60,130,160,.35),0 2px 4px rgba(0,40,60,.15);border:1px solid rgba(255,255,255,.55);animation:dropA 2.6s ease-in forwards}
-@keyframes dropA{0%{transform:scale(0);opacity:0}8%{transform:scale(1.1);opacity:1}14%{transform:scale(1)}70%{opacity:.9}100%{transform:translateY(34px) scaleY(1.25);opacity:0}}
+#cut{position:fixed;inset:0;z-index:100;overflow:hidden;opacity:0;transition:opacity .35s;background:linear-gradient(180deg,#fff7e3 0,#f6e3b8 64%,#e6c88c 64%,#d6b273 100%)}
+#cut.on{opacity:1}
+#cut.water{background:linear-gradient(180deg,#f0fafb 0,#cdeef3 60%,#7cc6d6 60%,#3f98b0 100%)}
+#cut .ct{position:absolute;top:13%;left:0;right:0;text-align:center;padding:0 20px}
+#cut .ct b{display:block;font:400 36px/1.15 Lobster,cursive;color:#3b2412}
+#cut .ct small{display:block;margin-top:8px;font:600 17px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;color:#7c5a3a}
+#cut .cr{position:absolute;left:0;top:66%;will-change:transform}
+#cut.water .cr{top:64%}
+#cut .cg{position:absolute;left:0;right:0;top:calc(64% + 22px);border-top:4px dotted rgba(185,28,28,.45)}
+#cut .cw{position:absolute;left:0;right:0;top:calc(60% - 8px);height:16px;background-repeat:repeat-x;animation:cwA 1.1s linear infinite}
+@keyframes cwA{to{background-position:-48px 0}}
+#cut .cskip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));font:600 14px -apple-system,sans-serif;color:rgba(59,36,18,.55);padding:8px 12px}
+.t-lux #cut{background:linear-gradient(180deg,#0a191c 0,#123a3a 64%,#3a3220 64%,#211c12 100%)}
+.t-lux #cut.water{background:linear-gradient(180deg,#0a191c 0,#163f40 60%,#2f6f68 60%,#173c3a 100%)}
+.t-lux #cut .ct b{font:italic 600 38px/1.1 "Cormorant Garamond",serif;color:#e9c96a}
+.t-lux #cut .ct small{color:#cdbf9f}.t-lux #cut .cskip{color:rgba(233,201,106,.6)}
+.t-lux #cut .cg{border-top-color:rgba(212,175,55,.5)}
+#drops{position:fixed;inset:0;z-index:110;pointer-events:none;overflow:hidden}
+#drops i{position:absolute;rotate:var(--tl);filter:drop-shadow(0 2px 3px rgba(0,50,70,.25));animation:dropA 2.8s ease-in forwards}
+#drops i::after{content:"";position:absolute;left:38%;width:24%;top:-60%;height:60%;border-radius:4px;background:linear-gradient(rgba(190,230,242,0),rgba(190,230,242,.45));opacity:0;animation:dropT 2.8s ease-in forwards}
+@keyframes dropT{0%,35%{opacity:0}60%{opacity:1}100%{opacity:0}}
+@keyframes dropA{0%{transform:scale(.2,0);opacity:0}7%{transform:scale(1.15,.85);opacity:1}13%{transform:scale(.95,1.05)}18%{transform:none}35%{transform:none}75%{opacity:.95}100%{transform:translateY(70px) scaleY(1.15);opacity:0}}
 .walker.walking{animation:none;z-index:20}
 .ride .wheel{transform-box:fill-box;transform-origin:center;animation:spinW .7s linear infinite}
 .ride .leg,.ride .arm,.ride .oar{transform-box:fill-box;transform-origin:50% 0;animation:swL .36s ease-in-out infinite alternate}
@@ -539,61 +558,56 @@ const TRIP=[["walk",6,0],["boat",4.5,0],["camel",4.6,0],["cart",4,0],["ostrich",
 const FX={
  walk:{gap:12,side:3.5,life:9000,svg:`<svg width="7" height="12" viewBox="0 0 7 12"><ellipse cx="3.5" cy="3.8" rx="3" ry="3.6" fill="#7c5a3a"/><ellipse cx="3.5" cy="10" rx="2.3" ry="1.8" fill="#7c5a3a"/></svg>`},
  ostrich:{gap:17,side:4,life:9000,svg:`<svg width="12" height="13" viewBox="0 0 12 13"><path d="M6 12.5V6M6 6L1.2 1M6 6l4.8-5M6 6V.8" stroke="#6b4a2e" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>`},
- cart:{gap:5,side:0,life:9000,svg:`<svg width="16" height="5" viewBox="0 0 16 5"><rect x="0" width="2.6" height="5" rx="1" fill="#8a6a45"/><rect x="13.4" width="2.6" height="5" rx="1" fill="#8a6a45"/></svg>`},
+ cart:{gap:5,side:0,life:9000,svg:`<svg width="16" height="5" viewBox="0 0 16 5"><rect x="0" width="2.6" height="5.5" rx="1" fill="#6b4a2e"/><rect x="13.4" width="2.6" height="5.5" rx="1" fill="#6b4a2e"/></svg>`},
  camel:{gap:6,dust:1,life:1500},
  boat:{gap:9,ripple:1,life:1700,drops:1},
  swim:{gap:9,ripple:1,splash:1,life:1700,drops:1}
 };
 function screenDrop(){let L=document.getElementById("drops");if(!L){L=document.createElement("div");L.id="drops";document.body.appendChild(L)}
-  const d=document.createElement("i"),z=8+Math.random()*26;d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*90}%;width:${z}px;height:${z*(1+Math.random()*.25)}px`;
-  L.appendChild(d);setTimeout(()=>d.remove(),2600)}
-function trailMark(box,kind,x,y,ang,n){const f=FX[kind];if(!f)return;const e=document.createElement("div");e.className="trail";
-  if(f.svg){e.innerHTML=f.svg;e.style.cssText=`left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${ang+90}deg) translateX(${f.side*(n%2?1:-1)}px)`;e.classList.add("tp")}
-  else if(f.dust){const r=4+Math.random()*5;e.classList.add("dust");e.style.cssText=`left:${x-r+(Math.random()*10-5)}px;top:${y-r-Math.random()*6}px;width:${2*r}px;height:${2*r}px`}
-  else if(f.ripple){e.classList.add("rip");e.style.cssText=`left:${x}px;top:${y}px`;if(f.splash&&n%2){const sp=document.createElement("div");sp.className="trail spl";sp.style.cssText=`left:${x+(Math.random()*16-8)}px;top:${y-8}px`;box.appendChild(sp);setTimeout(()=>sp.remove(),900)}}
+  const d=document.createElement("i"),z=16+Math.random()*30,tilt=(Math.random()*16-8).toFixed(1);d.style.cssText=`left:${Math.random()*96}%;top:${Math.random()*85}%;width:${z}px;height:${z*1.35}px;--tl:${tilt}deg`;
+  d.innerHTML=`<svg viewBox="0 0 20 27" width="100%" height="100%"><defs><radialGradient id="dg" cx="40%" cy="62%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".7" stop-color="#9fd8ea" stop-opacity=".35"/><stop offset="1" stop-color="#3d8fae" stop-opacity=".7"/></radialGradient></defs><path d="M10 0C10 0 20 12.5 20 17a10 10 0 0 1-20 0C0 12.5 10 0 10 0z" fill="url(#dg)" stroke="rgba(255,255,255,.75)" stroke-width=".7"/><ellipse cx="6.4" cy="15" rx="2" ry="3.6" fill="#fff" opacity=".9" transform="rotate(20 6.4 15)"/><circle cx="13.5" cy="22" r="1.1" fill="#fff" opacity=".7"/></svg>`;
+  L.appendChild(d);setTimeout(()=>d.remove(),2800)}
+function trailMark(box,kind,x,y,ang,n,k){k=k||1;const f=FX[kind];if(!f)return;const e=document.createElement("div");e.className="trail";
+  if(f.svg){e.innerHTML=f.svg;e.style.cssText=`left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${ang+90}deg) translateX(${f.side*k*(n%2?1:-1)}px) scale(${k})`;e.classList.add("tp")}
+  else if(f.dust){const r=(4+Math.random()*5)*k;e.classList.add("dust");e.style.cssText=`left:${x-r+(Math.random()*10-5)}px;top:${y-r-Math.random()*6}px;width:${2*r}px;height:${2*r}px`}
+  else if(f.ripple){e.classList.add("rip");e.style.cssText=`left:${x}px;top:${y}px;scale:${k}`;if(f.splash&&n%2){const sp=document.createElement("div");sp.className="trail spl";sp.style.cssText=`left:${x+(Math.random()*16-8)}px;top:${y-8}px`;box.appendChild(sp);setTimeout(()=>sp.remove(),900)}}
   box.appendChild(e);setTimeout(()=>e.remove(),f.life)}
+const CUTT=["Жаяу 2-бөлімге","Қайықпен 3-бөлімге","Түйемен 4-бөлімге","Арбамен 5-бөлімге","Түйеқұспен 6-бөлімге","Жүзіп — қазынаға!"];
+const FOOTX={walk:.5,boat:.3,camel:.45,cart:.29,ostrich:.47,swim:.25};
+function playCut(k){return new Promise(res=>{
+  const [kind]=TRIP[k]||TRIP[0], wet=kind==="boat"||kind==="swim";
+  const c=document.createElement("div");c.id="cut";if(wet)c.classList.add("water");
+  const wave=encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="16"><path d="M0 8q6-7 12 0t12 0 12 0 12 0" stroke="#e0f7fb" stroke-width="3" fill="none"/></svg>');
+  c.innerHTML=`<div class="ct"><b>${k+1}-бөлім өтілді!</b><small>${CUTT[k]||""}</small></div>${wet?`<div class="cw" style="background-image:url('data:image/svg+xml,${wave}')"></div>`:'<div class="cg"></div>'}<div class="cr"><svg viewBox="0 0 80 64" style="overflow:visible;width:100%;height:auto">${RIDE[kind]}</svg></div><div class="cskip">Өткізу ›</div>`;
+  document.body.appendChild(c);requestAnimationFrame(()=>c.classList.add("on"));
+  const r=c.querySelector(".cr"), W=innerWidth, w=Math.min(W*.8,360);r.style.width=w+"px";
+  const dur={walk:4200,boat:4200,camel:4400,cart:3800,ostrich:3000,swim:4800}[kind]||4200;
+  const an=r.animate([{transform:`translate(${-w-20}px,-94%)`},{transform:`translate(${W+20}px,-94%)`}],{duration:dur,delay:500,easing:"linear",fill:"both"});
+  let lx=null,n=0,lastDrop=0,done=false;const f=FX[kind];
+  const tick=ts=>{if(done)return;const rr=r.getBoundingClientRect(),x=rr.left+rr.width*(FOOTX[kind]||.5),y=rr.bottom-rr.height*.06+(wet?0:10);
+    if(x>-20&&x<W+20){if(lx===null)lx=x;if(Math.abs(x-lx)>=f.gap*3.2){trailMark(c,kind,x,y,0,n++,3);lx=x}
+      if(f.drops&&ts-lastDrop>150){screenDrop();if(Math.random()<.6)screenDrop();lastDrop=ts}}
+    requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  const end=()=>{if(done)return;done=true;an.cancel();c.classList.remove("on");setTimeout(()=>{c.remove();res()},380)};
+  c.onclick=end;an.finished.then(()=>setTimeout(end,250)).catch(()=>{});
+})}
 async function heroJump(){
   const h=document.getElementById("hero"); if(!h) return;
   const hm=document.getElementById("home"); if(hm&&hm.classList.contains("hidden")) return;
   const m=+h.dataset.m, raw=LS.getItem("heroM"), prev=raw===null?null:+raw, id=(window.__trip=(window.__trip||0)+1);
   if(prev===null||prev>=m){LS.setItem("heroM",String(m));return}
-  const P=window.__heroPos||[], Q=window.__pinXY||[], t=P[m], rp=document.getElementById("roadP");
-  if(!t||!P[prev]||!rp||matchMedia("(prefers-reduced-motion: reduce)").matches){LS.setItem("heroM",String(m));return}
-  const L=rp.getTotalLength(), near=(x,y)=>{let best=0,bd=1e9;for(let l=0;l<=L;l+=3){const q=rp.getPointAtLength(l),dd=(q.x-x)**2+(q.y-y)**2;if(dd<bd){bd=dd;best=l}}return best};
-  h.classList.add("walking");let going=true;const S=2,box=document.getElementById("road");h.style.transformOrigin="20px 53px";
-  const follow=()=>{const r=h.getBoundingClientRect();window.scrollTo(0,scrollY+r.top+r.height/2-innerHeight/2);if(going)requestAnimationFrame(follow)};
-  await new Promise(r=>setTimeout(r,600)); requestAnimationFrame(follow);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){LS.setItem("heroM",String(m));return}
+  h.style.visibility="hidden";
+  await new Promise(r=>setTimeout(r,500));
   for(let k=prev;k<m;k++){
-    const [kind,spd,bob]=TRIP[k]||TRIP[0];
-    h.innerHTML=`<svg class="ride" viewBox="0 0 80 64" width="80" height="64" style="margin:-11px 0 0 -20px;overflow:visible">${RIDE[kind]}</svg>`;
-    const a=near(Q[k][0],Q[k][1]), b=near(Q[k+1][0],Q[k+1][1]), lb=b-46;
-    const fr=[{x:P[k][0],y:P[k][1]}];
-    const fa=rp.getPointAtLength(a+46);fr.push({x:fa.x-20,y:fa.y-53,hop:1});
-    let i=0;for(let l=a+46;l<=lb;l+=14,i++){const q=rp.getPointAtLength(l);fr.push({x:q.x-20,y:q.y-53-(i%2?bob:0)})}
-    const z=rp.getPointAtLength(lb);fr.push({x:z.x-20,y:z.y-53});fr.push({x:P[k+1][0],y:P[k+1][1],hop:1});
-    let dist=0;for(let j=1;j<fr.length;j++)dist+=Math.hypot(fr[j].x-fr[j-1].x,fr[j].y-fr[j-1].y);
-    const dur=Math.max(2000,Math.min(8000,dist*spd));
-    let acc=0,dir=1;const kf=[];
-    fr.forEach((f,j)=>{if(j)acc+=Math.hypot(f.x-fr[j-1].x,f.y-fr[j-1].y);const nx=fr[j+1];if(nx&&Math.abs(nx.x-f.x)>1)dir=nx.x<f.x?-1:1;const o=dist?acc/dist:j/(fr.length-1);
-      if(f.hop&&j){const pv=kf[kf.length-1];kf.push({transform:`translate(${(fr[j-1].x+f.x)/2-t[0]}px,${(fr[j-1].y+f.y)/2-t[1]-34}px) scale(${dir*S*.85},${S*.85})`,offset:(pv.offset+o)/2})}
-      const sc=j===0?1:S;kf.push({transform:`translate(${f.x-t[0]}px,${f.y-t[1]}px) scale(${dir*sc},${sc})`,offset:o})});
-    kf[kf.length-1].transform=`translate(${P[k+1][0]-t[0]}px,${P[k+1][1]-t[1]}px)`;
-    if(id!==window.__trip||!h.isConnected){going=false;return}
-    const an=h.animate(kf,{duration:dur,easing:"linear",fill:"both"});
-    {const br=()=>box.getBoundingClientRect();let lx=null,ly=null,n=0,lastDrop=0;
-     const tick=(ts)=>{if(an.playState==="finished"||!h.isConnected)return;const r=h.getBoundingClientRect(),b=br(),x=r.left+r.width/2-b.left,y=r.bottom-b.top-2;
-       const p=an.effect.getComputedTiming().progress||0;
-       if(p>.08&&p<.92){if(lx===null){lx=x;ly=y}const dd=Math.hypot(x-lx,y-ly);if(dd>=FX[kind].gap){trailMark(box,kind,x,y,Math.atan2(y-ly,x-lx)*180/Math.PI,n++);lx=x;ly=y}
-         if(FX[kind].drops&&ts-lastDrop>170){screenDrop();if(Math.random()<.5)screenDrop();lastDrop=ts}}
-       requestAnimationFrame(tick)};requestAnimationFrame(tick)}
-    try{await an.finished}catch(e){break}
-    if(id!==window.__trip||!h.isConnected){going=false;return}
+    if(id!==window.__trip)return;
+    await playCut(k);
     LS.setItem("heroM",String(k+1));
-    h.getAnimations().forEach(x=>{if(x.effect&&x.effect.getKeyframes().length>4)x.cancel()});
-    h.style.transform=`translate(${P[k+1][0]-t[0]}px,${P[k+1][1]-t[1]}px)`;
   }
-  LS.setItem("heroM",String(m));h.style.transform="";h.style.transformOrigin="";h.innerHTML=HERO;going=false;h.classList.remove("walking");
-  h.animate([{transform:"none"},{transform:"translateY(-18px) scale(1.05)"},{transform:"translateY(0) scale(1.08,.9)"},{transform:"none"}],{duration:600,easing:"ease-out"});
+  const hh=document.getElementById("hero")||h;hh.style.visibility="";
+  const rr=hh.getBoundingClientRect();window.scrollTo({top:scrollY+rr.top-innerHeight/2,behavior:"smooth"});
+  await new Promise(r=>setTimeout(r,500));
+  hh.animate([{transform:"translateY(-60px) scale(1.4)",opacity:0},{transform:"translateY(0) scale(1.1,.88)",opacity:1,offset:.7},{transform:"none"}],{duration:700,easing:"ease-out"});
 }
 function toggleM(mi){let o=null;try{o=JSON.parse(LS.getItem("openM")||"null")}catch(e){}if(!Array.isArray(o))o=(window.__defOpen||[]).slice();o=o.includes(mi)?o.filter(x=>x!==mi):o.concat(mi);LS.setItem("openM",JSON.stringify(o));renderHome()}
 function renderHome(){
