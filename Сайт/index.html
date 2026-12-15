@@ -407,6 +407,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
 @keyframes ripA{from{transform:scale(.3);opacity:1}to{transform:scale(1.8);opacity:0}}
 .trail.spl{width:5px;height:5px;border-radius:50%;background:#bfe9f2;animation:splA .9s ease-out forwards}
 @keyframes splA{0%{transform:translateY(0)}50%{transform:translateY(-14px)}100%{transform:translateY(0);opacity:0}}
+.ir.lk .iw svg:first-child{filter:grayscale(.9);opacity:.45}
+.ir.lk .it{opacity:.5}
+.ilk{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fffaf0;color:#7c5a3a;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.t-lux .ilk{background:#0f2b2d;color:#e9c96a;box-shadow:0 0 0 1px rgba(212,175,55,.5)}
+.mlk{display:inline-block;vertical-align:-5px;margin-right:4px}.mlk svg{width:18px;height:18px}
+.pin.locked .c{filter:grayscale(.85);opacity:.6}
 .chestpin{text-decoration:none;cursor:pointer}
 .chestpin b{height:62px!important}.chestpin .chsvg{width:74px!important;height:64px!important;display:block;margin:0 auto;fill:none}
 .chestpin i{display:block;font:600 12px -apple-system,sans-serif;font-style:normal;color:#b45309;margin-top:2px}
@@ -568,6 +574,7 @@ const seen=()=>JSON.parse(LS.getItem("seen")||"[]");
 const ok=()=>LS.getItem("pw")===PASSWORD;
 let want=null, wantG=null;
 
+const LOCK=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 11V8a4 4 0 018 0v3"/><rect x="5.5" y="11" width="13" height="9.5" rx="2.5" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="15.6" r="1.3" fill="currentColor"/></svg>`;
 const ISL=(d)=>`<svg viewBox="0 0 76 56" width="76" height="56"><ellipse cx="38" cy="44" rx="34" ry="9" class="i-w"/><path d="M9 44c4-9 14-14 29-14s25 5 29 14z" class="i-s"/><path d="M14 44c5-6 13-9 24-9" class="i-l" fill="none"/><path d="M40 33c0-8 .6-13 2-18" class="i-t" fill="none" stroke-width="2.4" stroke-linecap="round"/><path d="M42 15c-3-4-8-4.6-12-2.4 4 .3 8 1.6 12 2.4zM42 15c3-4.4 8-5 12-2.4-4 .2-8 1.4-12 2.4zM42 15c-1-4.4-4.4-6.6-8-6.6 3 1.6 5.6 3.8 8 6.6zM42 15c2-4.2 5.4-5.6 9-4.6-3.2 1-6.2 2.6-9 4.6z" class="i-p"/>${d?'<path d="M56 36V20" class="i-fp" stroke-width="1.8" fill="none"/><path d="M56 20l9 3.5-9 3.5z" class="i-f"/>':''}</svg>`;
 const HERO=`<svg viewBox="0 0 44 58" width="40" height="53"><ellipse cx="22" cy="55" rx="10" ry="2.6" fill="rgba(0,0,0,.18)"/><path d="M17 44v9M27 44v9" stroke="#5b3a1e" stroke-width="3.6" stroke-linecap="round"/><rect x="12" y="29" width="20" height="17" rx="7" class="h-b"/><rect x="29" y="31" width="7" height="12" rx="3" fill="#8a5a2b"/><circle cx="22" cy="21" r="9.5" fill="#f2c9a0"/><path d="M12.6 19c1-6 5-9 9.6-9s8.4 3 9.2 9c-3-2-6-2.6-9.4-2.6S15.6 17 12.6 19z" fill="#3b2412"/><circle cx="18.6" cy="22" r="1.3" fill="#2a1a0c"/><circle cx="25.6" cy="22" r="1.3" fill="#2a1a0c"/><path d="M19.4 25.6c1.6 1.4 3.6 1.4 5.2 0" stroke="#a0522d" stroke-width="1.3" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="13.4" rx="15" ry="3.4" class="h-h"/><path d="M13.6 13c0-5 3.8-8.4 8.4-8.4s8.4 3.4 8.4 8.4z" class="h-h"/><path d="M13.8 11.2h16.4" stroke="#7c2d12" stroke-width="2"/></svg>`;
 const ROT=(a,b,cx,cy,d,bg)=>`<animateTransform attributeName="transform" type="rotate" values="${a} ${cx} ${cy};${b} ${cx} ${cy};${a} ${cx} ${cy}" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="${d}s" begin="${bg||0}s" repeatCount="indefinite"/>`;
@@ -733,12 +740,12 @@ function renderHome(){
   const isles=(mi,ls)=>{
     let pd='';ls.forEach((x,j)=>{const cx=IXs[j%2],cy=j*RH+34;if(j===0)pd=`M${cx},${cy}`;else{const px=IXs[(j-1)%2],py=(j-1)*RH+34;pd+=` C${px},${py+50} ${cx},${cy-50} ${cx},${cy}`}});
     return `<div class="isl" style="height:${ls.length*RH+6}px"><svg class="isp" width="120" height="${ls.length*RH}"><path d="${pd}" fill="none" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/></svg>
-    ${ls.map((x,j)=>{const d=s.includes(x.n),cur=x.n===heroN&&!d;return `<a href="#s${x.n}" class="ir ${d?'d':''} ${cur?'cur':''}" style="top:${j*RH}px"><span class="iw" style="left:${IXs[j%2]-38}px">${ISL(d)}</span><span class="it"><small>${x.n}-сабақ${d?' · өтілді':cur?' · келесі сабақ':''}</small>${x.t}</span></a>`}).join('')}
+    ${ls.map((x,j)=>{const d=s.includes(x.n),cur=x.n===heroN&&!d,lk=!d&&!cur&&!unlocked(x.n);return `<a href="${lk?'#':'#s'+x.n}" ${lk?`onclick="lockedTap(${x.n});return false"`:''} class="ir ${d?'d':''} ${cur?'cur':''} ${lk?'lk':''}" style="top:${j*RH}px"><span class="iw" style="left:${IXs[j%2]-38}px">${ISL(d)}${lk?`<span class="ilk">${LOCK}</span>`:''}</span><span class="it"><small>${x.n}-сабақ${d?' · өтілді':cur?' · келесі сабақ':lk?' · жабық':''}</small>${x.t}</span></a>`}).join('')}
     </div>`};
   const card=(mi)=>{const m=M[mi],{ls,dn}=st(mi),op=open.includes(mi),left=mi%2===0;
     return `<div class="lab mod ${op?'open':''}" id="mc${mi}" style="width:${lw}px;${left?`left:${PX[0]+34}px`:`right:${W-PX[1]+34}px`}">
       <button class="mh" onclick="toggleM(${mi})" aria-expanded="${op}"><small><span class="gtext">${RN[mi]} · ${MI[mi][1]}</span>${nowM===mi?' · <span class="gtext">сіз осындасыз</span>':''}</small>
-      <span class="mt">${m.t}</span><span class="mm">${ls.length} сабақ · ${dn}/${ls.length} өтілді<i class="chev">⌄</i></span></button>
+      <span class="mt">${m.t}</span><span class="mm">${!unlocked(ls[0].n)?`<span class="mlk">${LOCK}</span>Алдыңғы бөлім біткенде ашылады`:`${ls.length} сабақ · ${dn}/${ls.length} өтілді`}<i class="chev">⌄</i></span></button>
       ${op?isles(mi,ls):''}</div>`};
   box.innerHTML=M.map((_,mi)=>card(mi)).join('');
   const hs=M.map((_,mi)=>document.getElementById('mc'+mi).offsetHeight);
@@ -756,7 +763,7 @@ function renderHome(){
   let h=`<svg width="${W}" height="${H}">${rose(W*.86,Math.min(H*.33,H-140),40)}${rose(W*.13,H*.7,34)}<path d="${d}" fill="none" stroke="${PC[0]}" stroke-width="16" stroke-linecap="round" opacity="${PC[1]}"/><path id="roadP" d="${d}" fill="none" stroke="${PC[2]}" stroke-width="${PC[4]}" stroke-linecap="round" stroke-dasharray="${PC[3]}"/></svg>`;
   h+=`<div class="endpt" style="left:${W*.5}px;top:24px"><b><span style="display:inline-block;width:34px;height:34px;color:var(--gold,#a8823f)">${ico("ship")}</span></b></div><div class="endpt" style="left:${W*.5+26}px;top:42px;transform:translateY(-50%);text-align:left;white-space:nowrap">Сапар басталды</div>`;
   pts.forEach((p,i)=>{const {ls,dn}=st(p.mi),done=dn===ls.length,left=i%2===0;
-    h+=`<a class="pin ${done?'done':''} ${nowM===p.mi?'now':''}" href="#" onclick="toggleM(${p.mi});return false" aria-label="${M[p.mi].t}" style="left:${p.x}px;top:${p.y}px"><div class="c" style="--ic:${MI[i][2]}">${ico(MI[i][0],T==="old"?1.6:1.35)}</div>${done?`<div class="bd">${ico('check',2.4)}</div>`:''}</a>`;
+    h+=`<a class="pin ${done?'done':''} ${nowM===p.mi?'now':''} ${!unlocked(ls[0].n)?'locked':''}" href="#" onclick="toggleM(${p.mi});return false" aria-label="${M[p.mi].t}" style="left:${p.x}px;top:${p.y}px"><div class="c" style="--ic:${MI[i][2]}">${ico(MI[i][0],T==="old"?1.6:1.35)}</div>${done?`<div class="bd">${ico('check',2.4)}</div>`:''}</a>`;
     if(i<pts.length-1){const my=(p.bot+pts[i+1].top)/2+20;
       h+=i%2?`<div class="wave" style="left:${left?W*.1:W*.9}px;top:${my}px"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M1 5c3-3 5-3 8 0s5 3 8 0 5-3 8 0 5 3 8 0"/><path d="M5 11c3-3 5-3 8 0s5 3 8 0 5-3 8 0"/></svg></div>`:`<div class="spark" style="left:${left?W*.1:W*.9}px;top:${my}px">✦</div>`}
   });
@@ -785,7 +792,7 @@ function renderLesson(n){
    <div class="notes">${d?d.html:'<p>Бұл сабақтың видеосы мен конспектісі жақында қосылады.</p>'}</div>
    <div class="nav">
      ${d?`<button class="btn" onclick="markSeen(${n})">${s?'✓ Өттім':'Сабақты өттім ✓'}</button>`:''}
-     ${nx?`<a class="btn ghost" href="#s${nx.n}">Келесі: ${nx.n}. ${nx.t} →</a>`:''}
+     ${nx&&s?(nx.mi===x.mi?`<a class="btn ghost" href="#s${nx.n}">Келесі: ${nx.n}. ${nx.t} →</a>`:`<a class="btn ghost" href="#">Келесі бөлімге — жол картасына →</a>`):''}
      ${pv?`<a class="btn ghost" href="#s${pv.n}">← Алдыңғы сабақ</a>`:''}
    </div>`;
 }
@@ -797,7 +804,10 @@ function renderGuide(k){
   const key="chk"+k, st=JSON.parse(LS.getItem(key)||"[]");
   document.querySelectorAll("#lessonBody .chk input").forEach((c,i)=>{c.checked=!!st[i];c.onchange=()=>{const a=[...document.querySelectorAll("#lessonBody .chk input")].map(x=>x.checked);LS.setItem(key,JSON.stringify(a))}});
 }
-function markSeen(n){const s=seen();if(!s.includes(n))s.push(n);LS.setItem("seen",JSON.stringify(s));const nx=flat[n];location.hash=nx?"#s"+nx.n:"";}
+function firstOpen(){const s=seen();const f=flat.find(x=>!s.includes(x.n));return f?f.n:flat.length+1}
+function unlocked(n){return n<=firstOpen()||seen().includes(n)}
+function lockedTap(n){toast(`Бұл сабақ әзірге жабық. Алдымен ${firstOpen()}-сабақты өтіңіз`)}
+function markSeen(n){const s=seen();if(!s.includes(n))s.push(n);LS.setItem("seen",JSON.stringify(s));const nx=flat[n],cur=flat[n-1];location.hash=(nx&&nx.mi===cur.mi)?"#s"+nx.n:"";}
 function openGate(){document.getElementById("gate").classList.remove("hidden");setTimeout(()=>document.getElementById("pw").focus(),100)}
 function closeGate(){document.getElementById("gate").classList.add("hidden");if(!ok())location.hash=""}
 function tryPw(){const v=document.getElementById("pw").value.trim();
@@ -813,6 +823,7 @@ function route(){
   const m=location.hash.match(/^#s(\d+)$/);
   if(m&&+m[1]>=1&&+m[1]<=flat.length){
     const n=+m[1]; if(!ok()){want=n;location.hash="";openGate();return}
+    if(!unlocked(n)){location.hash="";setTimeout(()=>lockedTap(n),300);return}
     document.getElementById("home").classList.add("hidden");document.getElementById("lesson").classList.remove("hidden");
     renderLesson(n);scrollTo(0,0);
   } else {document.getElementById("lesson").classList.add("hidden");document.getElementById("home").classList.remove("hidden");renderHome()}
