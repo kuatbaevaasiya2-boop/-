@@ -384,6 +384,25 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
 .t-lux .li.nx .no{background:#d4af37;color:#1a1206}
 .t-lux .li.d .no{background:#7fc8a9;color:#0c1f22}
 .t-lux .li{color:#e7dfcb}
+.isl{position:relative;margin:2px 10px 10px}
+.isp{position:absolute;left:0;top:0}.isp path{stroke:var(--muted)}
+.ir{position:absolute;left:0;right:0;height:100px;display:block;text-decoration:none;color:var(--ink)}
+.iw{position:absolute;top:8px;transition:transform .2s}
+.ir:active .iw{transform:scale(.94)}
+.it{position:absolute;left:122px;right:0;top:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font:500 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.it small{display:block;font:700 11px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:0;text-transform:none;font-weight:700;color:var(--muted);margin-bottom:2px}
+.ir.cur .it small{color:var(--violet)}
+.ir.d .it{opacity:.7}
+.i-w{fill:#a9d8cc;opacity:.8}.i-s{fill:#ecd29a}.i-l{stroke:#d6b571;stroke-width:1.4}.i-t{stroke:#8a5a2b}.i-p{fill:#3f9a4a}.i-fp{stroke:#7c4a1e}.i-f{fill:#15803d}
+.ir.cur .i-s{fill:#f4dc9f;filter:drop-shadow(0 0 8px rgba(251,191,36,.8))}
+.h-b{fill:#c2410c}.h-h{fill:#d9b26a}
+.walker{position:absolute;z-index:3;pointer-events:none;animation:bobH 2.4s ease-in-out infinite}
+@keyframes bobH{50%{margin-top:-4px}}
+@media (prefers-reduced-motion:reduce){.walker{animation:none}}
+.t-lux .i-w{fill:#2f6f68;opacity:.7}.t-lux .i-s{fill:#c9a85a}.t-lux .i-l{stroke:#a8873f}.t-lux .i-p{fill:#7fc8a9}.t-lux .i-t{stroke:#e9c96a}.t-lux .i-f{fill:#d4af37}.t-lux .i-fp{stroke:#e9c96a}
+.t-lux .ir.cur .i-s{fill:#e9c96a;filter:drop-shadow(0 0 10px rgba(233,201,106,.8))}
+.t-lux .h-b{fill:#d4af37}.t-lux .h-h{fill:#f1d77a}
+.t-lux .ir{color:#e7dfcb}
 </style>
 </head>
 <body>
@@ -479,6 +498,18 @@ const seen=()=>JSON.parse(LS.getItem("seen")||"[]");
 const ok=()=>LS.getItem("pw")===PASSWORD;
 let want=null, wantG=null;
 
+const ISL=(d)=>`<svg viewBox="0 0 76 56" width="76" height="56"><ellipse cx="38" cy="44" rx="34" ry="9" class="i-w"/><path d="M9 44c4-9 14-14 29-14s25 5 29 14z" class="i-s"/><path d="M14 44c5-6 13-9 24-9" class="i-l" fill="none"/><path d="M40 33c0-8 .6-13 2-18" class="i-t" fill="none" stroke-width="2.4" stroke-linecap="round"/><path d="M42 15c-3-4-8-4.6-12-2.4 4 .3 8 1.6 12 2.4zM42 15c3-4.4 8-5 12-2.4-4 .2-8 1.4-12 2.4zM42 15c-1-4.4-4.4-6.6-8-6.6 3 1.6 5.6 3.8 8 6.6zM42 15c2-4.2 5.4-5.6 9-4.6-3.2 1-6.2 2.6-9 4.6z" class="i-p"/>${d?'<path d="M56 36V20" class="i-fp" stroke-width="1.8" fill="none"/><path d="M56 20l9 3.5-9 3.5z" class="i-f"/>':''}</svg>`;
+const HERO=`<svg viewBox="0 0 44 58" width="40" height="53"><ellipse cx="22" cy="55" rx="10" ry="2.6" fill="rgba(0,0,0,.18)"/><path d="M17 44v9M27 44v9" stroke="#5b3a1e" stroke-width="3.6" stroke-linecap="round"/><rect x="12" y="29" width="20" height="17" rx="7" class="h-b"/><rect x="29" y="31" width="7" height="12" rx="3" fill="#8a5a2b"/><circle cx="22" cy="21" r="9.5" fill="#f2c9a0"/><path d="M12.6 19c1-6 5-9 9.6-9s8.4 3 9.2 9c-3-2-6-2.6-9.4-2.6S15.6 17 12.6 19z" fill="#3b2412"/><circle cx="18.6" cy="22" r="1.3" fill="#2a1a0c"/><circle cx="25.6" cy="22" r="1.3" fill="#2a1a0c"/><path d="M19.4 25.6c1.6 1.4 3.6 1.4 5.2 0" stroke="#a0522d" stroke-width="1.3" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="13.4" rx="15" ry="3.4" class="h-h"/><path d="M13.6 13c0-5 3.8-8.4 8.4-8.4s8.4 3.4 8.4 8.4z" class="h-h"/><path d="M13.8 11.2h16.4" stroke="#7c2d12" stroke-width="2"/></svg>`;
+function heroJump(){
+  const h=document.getElementById("hero"); if(!h) return;
+  const m=+h.dataset.m, raw=LS.getItem("heroM"), prev=raw===null?null:+raw; LS.setItem("heroM",String(m));
+  if(prev===null||prev===m) return;
+  const P=window.__heroPos||[], f=P[prev], t=P[m];
+  if(!f||!t||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const dx=f[0]-t[0], dy=f[1]-t[1], up=Math.min(160,40+Math.abs(dy)*.25);
+  try{h.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}
+  h.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:`translate(${dx*.5}px,${dy*.5-up}px) rotate(-14deg)`,offset:.5},{transform:"translate(0,0) scale(1.1,.88)",offset:.88},{transform:"translate(0,0)"}],{duration:1500,delay:700,easing:"ease-in-out",fill:"backwards"});
+}
 function toggleM(mi){let o=null;try{o=JSON.parse(LS.getItem("openM")||"null")}catch(e){}if(!Array.isArray(o))o=(window.__defOpen||[]).slice();o=o.includes(mi)?o.filter(x=>x!==mi):o.concat(mi);LS.setItem("openM",JSON.stringify(o));renderHome()}
 function renderHome(){
   const T=getT(), s=seen(), box=document.getElementById("road");
@@ -489,15 +520,24 @@ function renderHome(){
   const RN=["I","II","III","IV","V","VI"];
   const next=flat.find(x=>!s.includes(x.n)), nowM=next?next.mi:-1;
   let open=null;try{open=JSON.parse(LS.getItem("openM")||"null")}catch(e){}
-  if(!Array.isArray(open))open=[nowM<0?0:nowM];window.__defOpen=[nowM<0?0:nowM];
+  if(!Array.isArray(open))open=[nowM<0?0:nowM];
+  {const r=LS.getItem('heroM');if(r!==null&&+r!==(nowM<0?6:nowM)&&nowM>=0&&!open.includes(nowM)){open=open.concat(nowM);LS.setItem('openM',JSON.stringify(open))}}
+  window.__defOpen=[nowM<0?0:nowM];
   const sub=document.querySelector('#road').previousElementSibling; if(sub) sub.textContent='Әр аялдама — бір модуль. Белгіні немесе карточканы басып, сабақтарды ашыңыз.';
   const PX=[W*.2,W*.8], lw=Math.min(W*.64-34,300);
   const st=(mi)=>{const ls=flat.filter(x=>x.mi===mi);return{ls,dn:ls.filter(x=>s.includes(x.n)).length}};
+  const RH=108, IXs=[40,74];
+  const heroN=next?next.n:flat[flat.length-1].n;
+  const isles=(mi,ls)=>{
+    let pd='';ls.forEach((x,j)=>{const cx=IXs[j%2],cy=j*RH+34;if(j===0)pd=`M${cx},${cy}`;else{const px=IXs[(j-1)%2],py=(j-1)*RH+34;pd+=` C${px},${py+50} ${cx},${cy-50} ${cx},${cy}`}});
+    return `<div class="isl" style="height:${ls.length*RH+6}px"><svg class="isp" width="120" height="${ls.length*RH}"><path d="${pd}" fill="none" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/></svg>
+    ${ls.map((x,j)=>{const d=s.includes(x.n),cur=x.n===heroN&&!d;return `<a href="#s${x.n}" class="ir ${d?'d':''} ${cur?'cur':''}" style="top:${j*RH}px"><span class="iw" style="left:${IXs[j%2]-38}px">${ISL(d)}</span><span class="it"><small>${x.n}-сабақ${d?' · өтілді':cur?' · келесі сабақ':''}</small>${x.t}</span></a>`}).join('')}
+    </div>`};
   const card=(mi)=>{const m=M[mi],{ls,dn}=st(mi),op=open.includes(mi),left=mi%2===0;
     return `<div class="lab mod ${op?'open':''}" id="mc${mi}" style="width:${lw}px;${left?`left:${PX[0]+34}px`:`right:${W-PX[1]+34}px`}">
       <button class="mh" onclick="toggleM(${mi})" aria-expanded="${op}"><small><span class="gtext">${RN[mi]} · ${MI[mi][1]}</span>${nowM===mi?' · <span class="gtext">сіз осындасыз</span>':''}</small>
       <span class="mt">${m.t}</span><span class="mm">${ls.length} сабақ · ${dn}/${ls.length} өтілді<i class="chev">⌄</i></span></button>
-      ${op?`<div class="ml">${ls.map(x=>`<a href="#s${x.n}" class="li ${s.includes(x.n)?'d':''} ${next&&next.n===x.n?'nx':''}"><span class="no">${s.includes(x.n)?'✓':x.n}</span><span>${x.t}</span></a>`).join('')}</div>`:''}</div>`};
+      ${op?isles(mi,ls):''}</div>`};
   box.innerHTML=M.map((_,mi)=>card(mi)).join('');
   const hs=M.map((_,mi)=>document.getElementById('mc'+mi).offsetHeight);
   const pts=[];let y=160;
@@ -519,8 +559,12 @@ function renderHome(){
       h+=i%2?`<div class="wave" style="left:${left?W*.1:W*.9}px;top:${my}px"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M1 5c3-3 5-3 8 0s5 3 8 0 5-3 8 0 5 3 8 0"/><path d="M5 11c3-3 5-3 8 0s5 3 8 0 5-3 8 0"/></svg></div>`:`<div class="spark" style="left:${left?W*.1:W*.9}px;top:${my}px">✦</div>`}
   });
   h+=`<div class="endpt" style="left:${W*.5}px;top:${finY}px"><b>${ico("chest",1.2)}</b>Қазына — алғашқы клиент</div>`;
+  const hm=nowM<0?6:nowM, hp=nowM<0?{x:W*.5,y:finY-30}:pts[nowM];
+  h+=`<div class="walker" id="hero" data-m="${hm}" style="left:${hp.x-20}px;top:${hp.y-92}px">${HERO}</div>`;
+  window.__heroPos=[...pts.map(p=>[p.x-20,p.y-92]),[W*.5-20,finY-122]];
   const cards=box.innerHTML;box.innerHTML=h+cards;
   pts.forEach(p=>{document.getElementById('mc'+p.mi).style.top=p.top+'px'});
+  heroJump();
   const pc=Math.round(s.length/flat.length*100);
   document.getElementById("progBar").style.width=pc+"%";
   document.getElementById("progTxt").textContent=s.length+" / "+flat.length+" сабақ";
