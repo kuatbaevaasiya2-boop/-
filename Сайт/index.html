@@ -793,7 +793,7 @@ function renderHome(){
     if(i<pts.length-1){const my=(p.bot+pts[i+1].top)/2+20;
       h+=i%2?`<div class="wave" style="left:${left?W*.1:W*.9}px;top:${my}px"><svg width="34" height="14" viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M1 5c3-3 5-3 8 0s5 3 8 0 5-3 8 0 5 3 8 0"/><path d="M5 11c3-3 5-3 8 0s5 3 8 0 5-3 8 0"/></svg></div>`:`<div class="spark" style="left:${left?W*.1:W*.9}px;top:${my}px">✦</div>`}
   });
-  h+=`<a class="endpt chestpin ${nowM<0?"ready":""}" href="#" onclick="openChest();return false" style="left:${W*.5}px;top:${finY}px"><b>${CHEST()}</b>Қазына — алғашқы клиент${nowM<0?"<i>Басып ашыңыз</i>":""}</a>`;
+  h+=`<a class="endpt chestpin ${nowM<0?"ready":""}" href="#" onclick="openChest();return false" style="left:${W*.5}px;top:${finY}px"><b>${CHEST()}</b>Қазына — Сертификат${nowM<0?"<i>Басып ашыңыз</i>":""}</a>`;
   const hm=nowM<0?6:nowM, hp=nowM<0?{x:W*.5-62,y:finY+26}:pts[nowM];
   h+=`<div class="walker" id="hero" onclick="heroHop(this)" data-m="${hm}" style="left:${hp.x-20}px;top:${hp.y-92}px">${HERO}</div>`;
   window.__heroPos=[...pts.map(p=>[p.x-20,p.y-92]),[W*.5-82,finY-66]];window.__pinXY=[...pts.map(p=>[p.x,p.y]),[W*.5,finY-40]];
