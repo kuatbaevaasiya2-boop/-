@@ -398,7 +398,19 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
 .h-b{fill:#c2410c}.h-h{fill:#d9b26a}
 .walker{position:absolute;z-index:3;pointer-events:none;animation:bobH 2.4s ease-in-out infinite}
 @keyframes bobH{50%{margin-top:-4px}}
-.walker.walking{animation:none}
+.trail{position:absolute;z-index:2;pointer-events:none}
+.trail.tp{opacity:0;animation:tpA 9s ease-out forwards}
+@keyframes tpA{0%{opacity:0}4%{opacity:.85}65%{opacity:.75}100%{opacity:0}}
+.trail.dust{border-radius:50%;background:radial-gradient(circle,rgba(222,196,150,.9),rgba(222,196,150,0) 70%);animation:dustA 1.5s ease-out forwards}
+@keyframes dustA{from{transform:scale(.5);opacity:.95}to{transform:scale(2.6) translateY(-6px);opacity:0}}
+.trail.rip{width:30px;height:11px;margin:-5px 0 0 -15px;border:2px solid rgba(95,179,199,.8);border-radius:50%;animation:ripA 1.7s ease-out forwards}
+@keyframes ripA{from{transform:scale(.3);opacity:1}to{transform:scale(1.8);opacity:0}}
+.trail.spl{width:5px;height:5px;border-radius:50%;background:#bfe9f2;animation:splA .9s ease-out forwards}
+@keyframes splA{0%{transform:translateY(0)}50%{transform:translateY(-14px)}100%{transform:translateY(0);opacity:0}}
+#drops{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+#drops i{position:absolute;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.95) 0 12%,rgba(210,240,250,.45) 30%,rgba(140,200,225,.18) 65%,rgba(255,255,255,.35) 100%);box-shadow:inset -2px -3px 5px rgba(60,130,160,.35),0 2px 4px rgba(0,40,60,.15);border:1px solid rgba(255,255,255,.55);animation:dropA 2.6s ease-in forwards}
+@keyframes dropA{0%{transform:scale(0);opacity:0}8%{transform:scale(1.1);opacity:1}14%{transform:scale(1)}70%{opacity:.9}100%{transform:translateY(34px) scaleY(1.25);opacity:0}}
+.walker.walking{animation:none;z-index:20}
 .ride .wheel{transform-box:fill-box;transform-origin:center;animation:spinW .7s linear infinite}
 .ride .leg,.ride .arm,.ride .oar{transform-box:fill-box;transform-origin:50% 0;animation:swL .36s ease-in-out infinite alternate}
 .ride .leg.b,.ride .arm.b{animation-delay:-.36s}.ride .oar{animation-duration:.7s}
@@ -524,6 +536,22 @@ const RIDE={
 };
 // 1→2 жаяу, 2→3 қайық, 3→4 түйе, 4→5 арба, 5→6 түйеқұс, 6→қазына жүзіп
 const TRIP=[["walk",6,0],["boat",4.5,0],["camel",4.6,0],["cart",4,0],["ostrich",3,0],["swim",6,0]];
+const FX={
+ walk:{gap:12,side:3.5,life:9000,svg:`<svg width="7" height="12" viewBox="0 0 7 12"><ellipse cx="3.5" cy="3.8" rx="3" ry="3.6" fill="#7c5a3a"/><ellipse cx="3.5" cy="10" rx="2.3" ry="1.8" fill="#7c5a3a"/></svg>`},
+ ostrich:{gap:17,side:4,life:9000,svg:`<svg width="12" height="13" viewBox="0 0 12 13"><path d="M6 12.5V6M6 6L1.2 1M6 6l4.8-5M6 6V.8" stroke="#6b4a2e" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>`},
+ cart:{gap:5,side:0,life:9000,svg:`<svg width="16" height="5" viewBox="0 0 16 5"><rect x="0" width="2.6" height="5" rx="1" fill="#8a6a45"/><rect x="13.4" width="2.6" height="5" rx="1" fill="#8a6a45"/></svg>`},
+ camel:{gap:6,dust:1,life:1500},
+ boat:{gap:9,ripple:1,life:1700,drops:1},
+ swim:{gap:9,ripple:1,splash:1,life:1700,drops:1}
+};
+function screenDrop(){let L=document.getElementById("drops");if(!L){L=document.createElement("div");L.id="drops";document.body.appendChild(L)}
+  const d=document.createElement("i"),z=8+Math.random()*26;d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*90}%;width:${z}px;height:${z*(1+Math.random()*.25)}px`;
+  L.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function trailMark(box,kind,x,y,ang,n){const f=FX[kind];if(!f)return;const e=document.createElement("div");e.className="trail";
+  if(f.svg){e.innerHTML=f.svg;e.style.cssText=`left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${ang+90}deg) translateX(${f.side*(n%2?1:-1)}px)`;e.classList.add("tp")}
+  else if(f.dust){const r=4+Math.random()*5;e.classList.add("dust");e.style.cssText=`left:${x-r+(Math.random()*10-5)}px;top:${y-r-Math.random()*6}px;width:${2*r}px;height:${2*r}px`}
+  else if(f.ripple){e.classList.add("rip");e.style.cssText=`left:${x}px;top:${y}px`;if(f.splash&&n%2){const sp=document.createElement("div");sp.className="trail spl";sp.style.cssText=`left:${x+(Math.random()*16-8)}px;top:${y-8}px`;box.appendChild(sp);setTimeout(()=>sp.remove(),900)}}
+  box.appendChild(e);setTimeout(()=>e.remove(),f.life)}
 async function heroJump(){
   const h=document.getElementById("hero"); if(!h) return;
   const hm=document.getElementById("home"); if(hm&&hm.classList.contains("hidden")) return;
@@ -532,7 +560,7 @@ async function heroJump(){
   const P=window.__heroPos||[], Q=window.__pinXY||[], t=P[m], rp=document.getElementById("roadP");
   if(!t||!P[prev]||!rp||matchMedia("(prefers-reduced-motion: reduce)").matches){LS.setItem("heroM",String(m));return}
   const L=rp.getTotalLength(), near=(x,y)=>{let best=0,bd=1e9;for(let l=0;l<=L;l+=3){const q=rp.getPointAtLength(l),dd=(q.x-x)**2+(q.y-y)**2;if(dd<bd){bd=dd;best=l}}return best};
-  h.classList.add("walking");let going=true;
+  h.classList.add("walking");let going=true;const S=2,box=document.getElementById("road");h.style.transformOrigin="20px 53px";
   const follow=()=>{const r=h.getBoundingClientRect();window.scrollTo(0,scrollY+r.top+r.height/2-innerHeight/2);if(going)requestAnimationFrame(follow)};
   await new Promise(r=>setTimeout(r,600)); requestAnimationFrame(follow);
   for(let k=prev;k<m;k++){
@@ -547,17 +575,24 @@ async function heroJump(){
     const dur=Math.max(2000,Math.min(8000,dist*spd));
     let acc=0,dir=1;const kf=[];
     fr.forEach((f,j)=>{if(j)acc+=Math.hypot(f.x-fr[j-1].x,f.y-fr[j-1].y);const nx=fr[j+1];if(nx&&Math.abs(nx.x-f.x)>1)dir=nx.x<f.x?-1:1;const o=dist?acc/dist:j/(fr.length-1);
-      if(f.hop&&j){const pv=kf[kf.length-1];kf.push({transform:`translate(${(fr[j-1].x+f.x)/2-t[0]}px,${(fr[j-1].y+f.y)/2-t[1]-34}px) scaleX(${dir})`,offset:(pv.offset+o)/2})}
-      kf.push({transform:`translate(${f.x-t[0]}px,${f.y-t[1]}px) scaleX(${dir})`,offset:o})});
+      if(f.hop&&j){const pv=kf[kf.length-1];kf.push({transform:`translate(${(fr[j-1].x+f.x)/2-t[0]}px,${(fr[j-1].y+f.y)/2-t[1]-34}px) scale(${dir*S*.85},${S*.85})`,offset:(pv.offset+o)/2})}
+      const sc=j===0?1:S;kf.push({transform:`translate(${f.x-t[0]}px,${f.y-t[1]}px) scale(${dir*sc},${sc})`,offset:o})});
     kf[kf.length-1].transform=`translate(${P[k+1][0]-t[0]}px,${P[k+1][1]-t[1]}px)`;
     if(id!==window.__trip||!h.isConnected){going=false;return}
-    try{await h.animate(kf,{duration:dur,easing:"linear",fill:"both"}).finished}catch(e){break}
+    const an=h.animate(kf,{duration:dur,easing:"linear",fill:"both"});
+    {const br=()=>box.getBoundingClientRect();let lx=null,ly=null,n=0,lastDrop=0;
+     const tick=(ts)=>{if(an.playState==="finished"||!h.isConnected)return;const r=h.getBoundingClientRect(),b=br(),x=r.left+r.width/2-b.left,y=r.bottom-b.top-2;
+       const p=an.effect.getComputedTiming().progress||0;
+       if(p>.08&&p<.92){if(lx===null){lx=x;ly=y}const dd=Math.hypot(x-lx,y-ly);if(dd>=FX[kind].gap){trailMark(box,kind,x,y,Math.atan2(y-ly,x-lx)*180/Math.PI,n++);lx=x;ly=y}
+         if(FX[kind].drops&&ts-lastDrop>170){screenDrop();if(Math.random()<.5)screenDrop();lastDrop=ts}}
+       requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+    try{await an.finished}catch(e){break}
     if(id!==window.__trip||!h.isConnected){going=false;return}
     LS.setItem("heroM",String(k+1));
     h.getAnimations().forEach(x=>{if(x.effect&&x.effect.getKeyframes().length>4)x.cancel()});
     h.style.transform=`translate(${P[k+1][0]-t[0]}px,${P[k+1][1]-t[1]}px)`;
   }
-  LS.setItem("heroM",String(m));h.style.transform="";h.innerHTML=HERO;going=false;h.classList.remove("walking");
+  LS.setItem("heroM",String(m));h.style.transform="";h.style.transformOrigin="";h.innerHTML=HERO;going=false;h.classList.remove("walking");
   h.animate([{transform:"none"},{transform:"translateY(-18px) scale(1.05)"},{transform:"translateY(0) scale(1.08,.9)"},{transform:"none"}],{duration:600,easing:"ease-out"});
 }
 function toggleM(mi){let o=null;try{o=JSON.parse(LS.getItem("openM")||"null")}catch(e){}if(!Array.isArray(o))o=(window.__defOpen||[]).slice();o=o.includes(mi)?o.filter(x=>x!==mi):o.concat(mi);LS.setItem("openM",JSON.stringify(o));renderHome()}
